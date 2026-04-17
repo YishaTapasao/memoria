@@ -3,7 +3,7 @@ session_start();
 if (!isset($_SESSION['user_id'])) { header("Location: ../login.php"); exit; }
 require '../includes/db.php';
 $uid = $_SESSION['user_id'];
-$tab = $_GET['tab'] ?? 'photo';
+$tab = in_array($_GET['tab'] ?? 'photo', ['photo','security','cosmetics','capsules','plan','activity','trash','support']) ? ($_GET['tab'] ?? 'photo') : 'photo';
 
 $su = $pdo->prepare("SELECT * FROM users WHERE id=?");
 $su->execute([$uid]); $u = $su->fetch();
@@ -25,6 +25,31 @@ $sl=$pdo->prepare("(SELECT 'Vault Sealed' act,'🛡️' ico,title detail,created
 $lk=$pdo->prepare("SELECT COALESCE(SUM(x.c),0) FROM (SELECT COUNT(*) c FROM vault_likes vl JOIN vaults v ON vl.vault_id=v.id WHERE v.user_id=?) x");$lk->execute([$uid]);$total_likes=(int)$lk->fetchColumn();
 
 $limit_pct = $vault_limit===PHP_INT_MAX ? 5 : min(100,round(($vault_count/max($vault_limit,1))*100));
+
+// ── Capsule Cosmetics data ─────────────────────────────────────────────────
+// Designs the user has actually used (distinct)
+$cd_st = $pdo->prepare("SELECT capsule_design, COUNT(*) as cnt FROM vaults WHERE user_id=? AND is_archived=0 GROUP BY capsule_design");
+$cd_st->execute([$uid]); $used_designs_raw = $cd_st->fetchAll(PDO::FETCH_KEY_PAIR);
+
+// Colors the user has used (distinct, most recent per color)
+$cc_st = $pdo->prepare("SELECT DISTINCT capsule_color FROM vaults WHERE user_id=? AND is_archived=0 ORDER BY created_at DESC LIMIT 20");
+$cc_st->execute([$uid]); $used_colors = $cc_st->fetchAll(PDO::FETCH_COLUMN);
+
+// Tier-based capsule design access
+$all_designs = [
+    'default'  => ['label'=>'Classic',  'ico'=>'🛡️', 'tiers'=>['standard','pro','ultra']],
+    'classic'  => ['label'=>'Vintage',  'ico'=>'📜', 'tiers'=>['pro','ultra']],
+    'pastel'   => ['label'=>'Pastel',   'ico'=>'🌸', 'tiers'=>['pro','ultra']],
+    'midnight' => ['label'=>'Midnight', 'ico'=>'🌙', 'tiers'=>['pro','ultra']],
+    'aurora'   => ['label'=>'Aurora',   'ico'=>'🌌', 'tiers'=>['ultra']],
+    'obsidian' => ['label'=>'Obsidian', 'ico'=>'🖤', 'tiers'=>['ultra']],
+    'sakura'   => ['label'=>'Sakura',   'ico'=>'🌺', 'tiers'=>['ultra']],
+];
+$tier_unlock_label = ['standard'=>'Standard','pro'=>'Pro','ultra'=>'Ultra'];
+$design_colors_map = [
+    'default'  => '#FF6B5B','classic'  => '#8B6914','pastel'   => '#F9A8D4',
+    'midnight' => '#1e293b','aurora'   => '#7c3aed','obsidian'  => '#111111','sakura'   => '#f43f5e',
+];
 
 // Border definitions
 $BORDERS = [
@@ -327,6 +352,34 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
 .modal-desc{font-size:.85rem;color:var(--txt2);margin-bottom:25px;line-height:1.5}
 .modal-btns{display:flex;gap:12px;justify-content:center}
 
+/* ── Capsule Cosmetics Tab ── */
+.capsule-design-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:28px}
+.cd-card{border:2px solid var(--bdr);border-radius:22px;padding:18px 14px;text-align:center;background:var(--white);transition:all .3s var(--easing);position:relative;cursor:default}
+.cd-card.cd-unlocked{cursor:none}
+.cd-card.cd-unlocked:hover{transform:translateY(-4px);border-color:var(--coral-l);box-shadow:0 10px 24px rgba(255,107,91,.1)}
+.cd-card.cd-locked{opacity:.55;filter:grayscale(.6);background:var(--surf)}
+.cd-card.cd-used{border-color:var(--teal);background:var(--teal-l)}
+.cd-swatch{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;box-shadow:0 4px 14px rgba(0,0,0,.12);border:3px solid rgba(255,255,255,.8)}
+.cd-icon{font-size:1.6rem;margin-bottom:8px;display:block}
+.cd-label{font-family:'Sora',sans-serif;font-size:.8rem;font-weight:800;color:var(--txt);margin-bottom:4px}
+.cd-sub{font-size:.68rem;font-weight:700;color:var(--txt3)}
+.cd-badge{position:absolute;top:10px;right:10px;font-size:.6rem;font-weight:800;padding:3px 8px;border-radius:100px}
+.cd-badge-used{background:var(--teal-l);color:var(--teal);border:1px solid rgba(29,158,117,.2)}
+.cd-badge-locked{background:var(--surf);color:var(--txt3);border:1px solid var(--bdr)}
+.cd-badge-free{background:var(--coral-l);color:var(--coral);border:1px solid rgba(255,107,91,.2)}
+.cd-used-count{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.7rem;font-weight:700;color:var(--teal)}
+.color-palette{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.cp-swatch{width:36px;height:36px;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.12);border:3px solid rgba(255,255,255,.9);transition:transform .2s var(--easing)}
+.cp-swatch:hover{transform:scale(1.2)}
+.tier-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:100px;font-size:.72rem;font-weight:800}
+.tier-standard{background:var(--coral-l);color:var(--coral)}
+.tier-pro{background:#FFF9E6;color:#D49D00;border:1px solid rgba(212,157,0,.2)}
+.tier-ultra{background:#F3E8FF;color:#7c3aed;border:1px solid rgba(124,58,237,.2)}
+.capsule-info-box{background:var(--surf);border:1.5px solid var(--bdr);border-radius:20px;padding:18px 20px;margin-bottom:24px;display:flex;align-items:flex-start;gap:14px}
+.cib-icon{font-size:2rem;flex-shrink:0}
+.cib-txt h4{font-family:'Sora',sans-serif;font-size:.9rem;font-weight:800;color:var(--txt);margin-bottom:4px}
+.cib-txt p{font-size:.78rem;color:var(--txt2);font-weight:600;line-height:1.5}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 .l-sidebar{animation:fadeUp .5s var(--easing) both}
 .main-card{animation:fadeUp .5s .08s var(--easing) both}
@@ -410,6 +463,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
       <button class="tab-btn <?= $tab==='photo'?'active':'' ?>" onclick="goTab('photo')">Photo</button>
       <button class="tab-btn <?= $tab==='security'?'active':'' ?>" onclick="goTab('security')">Security</button>
       <button class="tab-btn <?= $tab==='cosmetics'?'active':'' ?>" onclick="goTab('cosmetics')">Cosmetics</button>
+      <button class="tab-btn <?= $tab==='capsules'?'active':'' ?>" onclick="goTab('capsules')">🎨 Capsules</button>
       <button class="tab-btn <?= $tab==='plan'?'active':'' ?>" onclick="goTab('plan')">Plan</button>
       <button class="tab-btn <?= $tab==='activity'?'active':'' ?>" onclick="goTab('activity')">Activity</button>
       <button class="tab-btn <?= $tab==='trash'?'active':'' ?>" onclick="goTab('trash')">Trash</button>
@@ -520,6 +574,88 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
         <button type="submit" class="btn-cute">✨ Save Appearance</button>
       </form>
     </div>
+
+    <!-- ══ CAPSULE COSMETICS TAB ══ -->
+    <div id="tab-capsules" class="tab-content <?= $tab==='capsules'?'active':'' ?>">
+
+      <h2 class="section-title">Capsule Cosmetics</h2>
+      <span class="section-sub">Vault designs and colors are set per-vault when creating or editing. Your tier unlocks more styles.</span>
+
+      <!-- Current tier info box -->
+      <div class="capsule-info-box">
+        <div class="cib-icon"><?= $tier==='ultra'?'💎':($tier==='pro'?'⭐':'🛡️') ?></div>
+        <div class="cib-txt">
+          <h4>You're on <?= ucfirst($tier) ?> — <?= $tier==='ultra'?'all designs unlocked':($tier==='pro'?'4 designs available':'1 design available (Classic)') ?></h4>
+          <p>Capsule designs are chosen per-vault in the vault editor. Colors are always free to customize for all tiers.
+          <?php if($tier!=='ultra'):?>
+            <a href="profile.php?tab=plan" style="color:var(--coral);font-weight:800;text-decoration:none">Upgrade your plan →</a> to unlock more designs.
+          <?php endif;?>
+          </p>
+        </div>
+      </div>
+
+      <!-- Capsule Designs Grid -->
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:800;color:var(--txt);margin-bottom:14px">Capsule Designs</h3>
+      <div class="capsule-design-grid">
+        <?php foreach($all_designs as $dk => $dd):
+          $accessible = in_array($tier, $dd['tiers']);
+          $used_count = $used_designs_raw[$dk] ?? 0;
+          $was_used   = $used_count > 0;
+          $min_tier   = $dd['tiers'][0]; // lowest tier that unlocks it
+        ?>
+        <div class="cd-card <?= $accessible?'cd-unlocked':'cd-locked' ?> <?= ($accessible&&$was_used)?'cd-used':'' ?>">
+          <?php if($accessible && $was_used): ?>
+            <span class="cd-badge cd-badge-used">✅ Used</span>
+          <?php elseif(!$accessible): ?>
+            <span class="cd-badge cd-badge-locked">🔒 <?= ucfirst($min_tier) ?></span>
+          <?php else: ?>
+            <span class="cd-badge cd-badge-free">✨ Available</span>
+          <?php endif; ?>
+
+          <div class="cd-swatch" style="background:<?= $design_colors_map[$dk] ?? '#FF6B5B' ?>"></div>
+          <span class="cd-icon"><?= $dd['ico'] ?></span>
+          <div class="cd-label"><?= $dd['label'] ?></div>
+          <div class="cd-sub">
+            <?php if(!$accessible): ?>
+              Requires
+              <span class="tier-pill tier-<?= $min_tier ?>"><?= $tier_unlock_label[$min_tier]??$min_tier ?></span>
+            <?php elseif($was_used): ?>
+              <span class="cd-used-count">📦 Used in <?= $used_count ?> vault<?= $used_count!==1?'s':'' ?></span>
+            <?php else: ?>
+              Ready to use
+            <?php endif; ?>
+          </div>
+        </div>
+        <?php endforeach; ?>
+      </div>
+
+      <!-- Used Colors Palette -->
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:800;color:var(--txt);margin-bottom:10px">Your Capsule Color History</h3>
+      <?php if(!empty($used_colors)): ?>
+        <p style="font-size:.78rem;color:var(--txt2);font-weight:600;margin-bottom:14px">Colors you've used across your vaults. Pick new ones anytime in the vault editor.</p>
+        <div class="color-palette">
+          <?php foreach($used_colors as $col): ?>
+            <div class="cp-swatch" style="background:<?= htmlspecialchars($col) ?>" title="<?= htmlspecialchars($col) ?>"></div>
+          <?php endforeach; ?>
+        </div>
+        <p style="font-size:.72rem;color:var(--txt3);font-weight:600;margin-top:8px">Hover a swatch to see the hex code.</p>
+      <?php else: ?>
+        <div style="background:var(--surf);border-radius:18px;padding:24px;text-align:center;color:var(--txt3);font-weight:700;font-size:.85rem">
+          No custom colors yet — seal a vault to start your palette! 🎨
+        </div>
+      <?php endif; ?>
+
+      <!-- Quick link to vault form -->
+      <div style="margin-top:28px;padding:18px 20px;background:var(--coral-l);border-radius:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="font-family:'Sora',sans-serif;font-size:.88rem;font-weight:800;color:var(--coral)">Ready to style a new vault?</div>
+          <div style="font-size:.75rem;color:var(--coral-d);font-weight:600;margin-top:2px">Pick a design and color when creating your next draft.</div>
+        </div>
+        <a href="utilities/vault_form.php" class="btn-cute" style="padding:10px 20px;font-size:.8rem">➕ New Draft</a>
+      </div>
+
+    </div>
+    <!-- ══ END CAPSULES TAB ══ -->
 
     <div id="tab-plan" class="tab-content <?= $tab==='plan'?'active':'' ?>">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 20px;">

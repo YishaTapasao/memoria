@@ -10,10 +10,10 @@ $username = htmlspecialchars($_SESSION['username']);
 $u = $pdo->prepare("SELECT * FROM users WHERE id=?");
 $u->execute([$uid]); $user = $u->fetch();
 
-$vs = $pdo->prepare("SELECT v.*, (SELECT COUNT(*) FROM vault_files WHERE vault_id=v.id) AS fc FROM vaults v WHERE v.user_id=? AND v.is_archived=0 ORDER BY v.created_at DESC LIMIT 6");
+$vs = $pdo->prepare("SELECT v.*, (SELECT COUNT(*) FROM vault_files WHERE vault_id=v.id) AS fc FROM vaults v WHERE v.user_id=? AND v.is_archived=0 AND v.status IN ('sealed','opened') ORDER BY v.created_at DESC LIMIT 6");
 $vs->execute([$uid]); $my_vaults = $vs->fetchAll();
 
-$nv = $pdo->prepare("SELECT * FROM vaults WHERE user_id=? AND is_archived=0 AND unlock_date > NOW() ORDER BY unlock_date ASC LIMIT 1");
+$nv = $pdo->prepare("SELECT * FROM vaults WHERE user_id=? AND is_archived=0 AND status='sealed' AND unlock_date > NOW() ORDER BY unlock_date ASC LIMIT 1");
 $nv->execute([$uid]); $next_vault = $nv->fetch();
 
 // Fetch friends including equipped_border for avatar ring display
@@ -39,6 +39,18 @@ function ai(string $n):string{return strtoupper(substr($n,0,2));}
 function tg():string{$h=(int)date('G');return $h<12?'Good morning':($h<17?'Good afternoon':'Good evening');}
 function ta(string $dt):string{$d=time()-strtotime($dt);if($d<60)return 'just now';if($d<3600)return floor($d/60).'m ago';if($d<86400)return floor($d/3600).'h ago';return floor($d/86400).'d ago';}
 function ni(string $m):string{if(str_contains($m,'friend'))return '👥';if(str_contains($m,'vault'))return '📤';if(str_contains($m,'Ping'))return '⚡';if(str_contains($m,'upgraded'))return '⭐';return '🔔';}
+function capsule_theme(string $color='#FF6B5B',string $design='default'):array{
+    $hex=ltrim($color,'#');if(strlen($hex)!==6)$hex='FF6B5B';
+    $r=hexdec(substr($hex,0,2));$g=hexdec(substr($hex,2,2));$b=hexdec(substr($hex,4,2));
+    $lum=(0.299*$r+0.587*$g+0.114*$b)/255;
+    $text=$lum>0.55?'#222222':'#ffffff';
+    $dark='#'.sprintf('%02x%02x%02x',max(0,(int)($r*0.6)),max(0,(int)($g*0.6)),max(0,(int)($b*0.6)));
+    $grads=['default'=>"linear-gradient(135deg,{$color} 0%,{$dark} 100%)",'classic'=>"linear-gradient(145deg,#f5e6c8 0%,{$color}88 60%,{$dark}cc 100%)",'pastel'=>"linear-gradient(135deg,{$color}66 0%,#fff4f4 60%,{$color}44 100%)",'midnight'=>"linear-gradient(145deg,#0f0f1a 0%,{$color}99 50%,#1a1a2e 100%)",'aurora'=>"linear-gradient(135deg,{$color} 0%,#7c3aedaa 50%,{$dark} 100%)",'obsidian'=>"linear-gradient(145deg,#111111 0%,{$color}77 60%,#1a1a1a 100%)",'sakura'=>"linear-gradient(135deg,{$color}88 0%,#fce4ec 50%,{$color}55 100%)"];
+    $grad=$grads[$design]??$grads['default'];
+    if(in_array($design,['midnight','obsidian']))$text='#ffffff';
+    if(in_array($design,['pastel','classic']))$text='#333333';
+    return['gradient'=>$grad,'text'=>$text,'color'=>$color,'dark'=>$dark];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -465,20 +477,20 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 
     <div class="vault-grid" id="vaultGrid">
       <?php if($my_vaults):
-        $phs=['ph1','ph2','ph3','ph4'];
         foreach($my_vaults as $i=>$v):
           $open=strtotime($v['unlock_date'])<=time();
           $mico=$mood_ico[$v['mood']]??'💜';
           $mbg=$mood_bg[$v['mood']]??'#FFE8E4';
           $is_new=strtotime($v['created_at'])>strtotime('-3 days');
+          $ctheme=capsule_theme($v['capsule_color']??'#FF6B5B',$v['capsule_design']??'default');
       ?>
       <a href="utilities/view_vault.php?id=<?= $v['id'] ?>" class="vc"
          data-status="<?= $open?'open':'sealed' ?>"
-         style="animation-delay:<?= .05+$i*.06 ?>s">
+         style="animation-delay:<?= .05+$i*.06 ?>s;border-top:3px solid <?= htmlspecialchars($v['capsule_color']??'#FF6B5B') ?>">
         <?php if(!empty($v['cover_path'])): ?>
           <img class="vc-cover" src="../<?= htmlspecialchars($v['cover_path']) ?>" onerror="this.style.display='none'">
         <?php else: ?>
-          <div class="vc-ph <?= $phs[$i%4] ?>"><?= $mico ?></div>
+          <div class="vc-ph" style="background:<?= $ctheme['gradient'] ?>;color:<?= $ctheme['text'] ?>;height:110px;display:flex;align-items:center;justify-content:center;font-size:2.2rem"><?= $mico ?></div>
         <?php endif; ?>
         <?php if($is_new): ?><span class="vc-new">New</span><?php endif; ?>
         <div class="vc-body">
@@ -507,8 +519,15 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
   </div><!-- /mc-body -->
 </div><!-- /main-card -->
 
+<?php
+$nv_panel_style = '';
+if($next_vault){
+    $nv_theme = capsule_theme($next_vault['capsule_color']??'#FF6B5B',$next_vault['capsule_design']??'default');
+    $nv_panel_style = 'style="background:'.htmlspecialchars($nv_theme['gradient']).';transition:background .4s ease"';
+}
+?>
 <!-- ════ COL 3: RIGHT HERO PANEL ════ -->
-<div class="r-panel">
+<div class="r-panel" <?= $nv_panel_style ?>>
   <div class="rp-inner">
 
     <div class="rp-tabs">
@@ -521,6 +540,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       $days=floor($diff/86400);$hrs=floor(($diff%86400)/3600);
       $mins=floor(($diff%3600)/60);$secs=$diff%60;
       $mico=$mood_ico[$next_vault['mood']]??'💜';
+      $nv_theme=capsule_theme($next_vault['capsule_color']??'#FF6B5B',$next_vault['capsule_design']??'default');
     ?>
 
     <div id="rpTab0" style="display:flex;flex-direction:column;flex:1;min-height:0">
@@ -528,7 +548,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
         <?php if(!empty($next_vault['cover_path'])): ?>
           <img class="rp-img" src="../<?= htmlspecialchars($next_vault['cover_path']) ?>" alt="">
         <?php else: ?>
-          <div class="rp-img-ph"><?= $mico ?></div>
+          <div class="rp-img-ph" style="background:<?= $nv_theme['gradient'] ?>;color:<?= $nv_theme['text'] ?>"><?= $mico ?></div>
         <?php endif; ?>
         <div class="rp-overlay">
           <span class="rp-mood-pill"><?= $mico ?> <?= htmlspecialchars($next_vault['mood']) ?></span>

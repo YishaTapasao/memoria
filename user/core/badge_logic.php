@@ -51,6 +51,21 @@ $master_achievements = [
         'requirement' => 'geo_vaults', 'count' => 1, 'tier' => 1,
         'cosmetic_title' => '', 'cosmetic_border' => '',
     ],
+    // ── NEW: Collaborative workflow — Bronze ─────────────────
+    [
+        'name' => 'Team Player',
+        'icon' => '🤜',
+        'desc' => 'Invite your first collaborator to a vault.',
+        'requirement' => 'collab_vaults', 'count' => 1, 'tier' => 1,
+        'cosmetic_title' => '', 'cosmetic_border' => '',
+    ],
+    [
+        'name' => 'Time Messenger',
+        'icon' => '📬',
+        'desc' => 'Seal your first vault with a recipient.',
+        'requirement' => 'recipient_vaults', 'count' => 1, 'tier' => 1,
+        'cosmetic_title' => '', 'cosmetic_border' => '',
+    ],
 
     // ── TIER 2: SILVER (Medium) ─────────────────────────────
     [
@@ -100,6 +115,14 @@ $master_achievements = [
         'icon' => '🎖️',
         'desc' => 'Earn 5 badges.',
         'requirement' => 'badges', 'count' => 5, 'tier' => 2,
+        'cosmetic_title' => '', 'cosmetic_border' => '',
+    ],
+    // ── NEW: Style cosmetics — Silver ────────────────────────
+    [
+        'name' => 'Style Icon',
+        'icon' => '🎨',
+        'desc' => 'Use a non-default capsule design on a vault.',
+        'requirement' => 'styled_vaults', 'count' => 1, 'tier' => 2,
         'cosmetic_title' => '', 'cosmetic_border' => '',
     ],
 
@@ -220,25 +243,67 @@ function awardBadge(PDO $pdo, int $uid, string $name, string $icon, string $desc
 function checkAndAwardBadges(PDO $pdo, int $uid): void {
     global $master_achievements;
 
-    // Fetch all needed counts in one go
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM vaults WHERE user_id=? AND is_archived=0"); $stmt->execute([$uid]); $vault_count=(int)$stmt->fetchColumn();
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM vaults WHERE user_id=? AND is_archived=1"); $stmt->execute([$uid]); $arc_count=(int)$stmt->fetchColumn();
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM friendships WHERE status='accepted' AND (user_id=? OR friend_id=?)"); $stmt->execute([$uid,$uid]); $friend_count=(int)$stmt->fetchColumn();
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM vaults WHERE user_id=? AND target_lat IS NOT NULL AND target_lat!=0 AND is_archived=0"); $stmt->execute([$uid]); $geo_count=(int)$stmt->fetchColumn();
-    $stmt = $pdo->prepare("SELECT total_points, streak_count FROM users WHERE id=?"); $stmt->execute([$uid]); $user=$stmt->fetch();
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM achievements WHERE user_id=?"); $stmt->execute([$uid]); $badge_count=(int)$stmt->fetchColumn();
+    // ── Existing counts ───────────────────────────────────────
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM vaults WHERE user_id=? AND is_archived=0");
+    $stmt->execute([$uid]); $vault_count = (int)$stmt->fetchColumn();
 
-    $points = (int)($user['total_points'] ?? 0);
-    $streak = (int)($user['streak_count'] ?? 0);
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM vaults WHERE user_id=? AND is_archived=1");
+    $stmt->execute([$uid]); $arc_count = (int)$stmt->fetchColumn();
 
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM friendships WHERE status='accepted' AND (user_id=? OR friend_id=?)");
+    $stmt->execute([$uid, $uid]); $friend_count = (int)$stmt->fetchColumn();
+
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM vaults WHERE user_id=? AND target_lat IS NOT NULL AND target_lat!=0 AND is_archived=0");
+    $stmt->execute([$uid]); $geo_count = (int)$stmt->fetchColumn();
+
+    $stmt = $pdo->prepare("SELECT total_points, streak_count FROM users WHERE id=?");
+    $stmt->execute([$uid]); $user = $stmt->fetch();
+
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM achievements WHERE user_id=?");
+    $stmt->execute([$uid]); $badge_count = (int)$stmt->fetchColumn();
+
+    // ── NEW: Collaborative workflow counts ────────────────────
+    // collab_vaults: number of distinct vaults this user has invited someone to collaborate on
+    $stmt = $pdo->prepare("
+        SELECT COUNT(DISTINCT vault_id)
+        FROM vault_collaborators
+        WHERE invited_by = ?
+    ");
+    $stmt->execute([$uid]); $collab_vaults = (int)$stmt->fetchColumn();
+
+    // recipient_vaults: number of distinct sealed/opened vaults this user created that have at least one recipient
+    $stmt = $pdo->prepare("
+        SELECT COUNT(DISTINCT vr.vault_id)
+        FROM vault_recipients vr
+        JOIN vaults v ON vr.vault_id = v.id
+        WHERE v.user_id = ?
+          AND v.status IN ('sealed','opened')
+    ");
+    $stmt->execute([$uid]); $recipient_vaults = (int)$stmt->fetchColumn();
+
+    // styled_vaults: vaults with a non-default capsule design
+    $stmt = $pdo->prepare("
+        SELECT COUNT(*)
+        FROM vaults
+        WHERE user_id = ?
+          AND capsule_design != 'default'
+          AND is_archived = 0
+    ");
+    $stmt->execute([$uid]); $styled_vaults = (int)$stmt->fetchColumn();
+
+    // ── Build counts map ──────────────────────────────────────
     $counts = [
-        'vaults'    => $vault_count,
-        'archives'  => $arc_count,
-        'friends'   => $friend_count,
-        'streaks'   => $streak,
-        'geo_vaults'=> $geo_count,
-        'points'    => $points,
-        'badges'    => $badge_count,
+        'vaults'          => $vault_count,
+        'archives'        => $arc_count,
+        'friends'         => $friend_count,
+        'streaks'         => (int)($user['streak_count']  ?? 0),
+        'geo_vaults'      => $geo_count,
+        'points'          => (int)($user['total_points']  ?? 0),
+        'badges'          => $badge_count,
+        // new
+        'collab_vaults'   => $collab_vaults,
+        'recipient_vaults'=> $recipient_vaults,
+        'styled_vaults'   => $styled_vaults,
     ];
 
     foreach ($master_achievements as $a) {

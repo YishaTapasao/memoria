@@ -65,6 +65,29 @@ $border_css = [
 ];
 $owner_brd = $border_css[$vault['owner_border'] ?? 'border-none'] ?? $border_css['border-none'];
 
+function capsule_theme(string $color='#FF6B5B', string $design='default'):array{
+    $hex=ltrim($color,'#');
+    if(strlen($hex)!==6)$hex='FF6B5B';
+    $r=hexdec(substr($hex,0,2));$g=hexdec(substr($hex,2,2));$b=hexdec(substr($hex,4,2));
+    $lum=(0.299*$r+0.587*$g+0.114*$b)/255;
+    $text=$lum>0.55?'#222222':'#ffffff';
+    $dark='#'.sprintf('%02x%02x%02x',max(0,(int)($r*0.6)),max(0,(int)($g*0.6)),max(0,(int)($b*0.6)));
+    $grads=[
+        'default'  =>"linear-gradient(135deg,{$color} 0%,{$dark} 100%)",
+        'classic'  =>"linear-gradient(145deg,#f5e6c8 0%,{$color}88 60%,{$dark}cc 100%)",
+        'pastel'   =>"linear-gradient(135deg,{$color}66 0%,#fff4f4 60%,{$color}44 100%)",
+        'midnight' =>"linear-gradient(145deg,#0f0f1a 0%,{$color}99 50%,#1a1a2e 100%)",
+        'aurora'   =>"linear-gradient(135deg,{$color} 0%,#7c3aedaa 50%,{$dark} 100%)",
+        'obsidian' =>"linear-gradient(145deg,#111111 0%,{$color}77 60%,#1a1a1a 100%)",
+        'sakura'   =>"linear-gradient(135deg,{$color}88 0%,#fce4ec 50%,{$color}55 100%)",
+    ];
+    $grad=$grads[$design]??$grads['default'];
+    if(in_array($design,['midnight','obsidian']))$text='#ffffff';
+    if($design==='pastel'||$design==='classic')$text='#333333';
+    return['gradient'=>$grad,'text'=>$text,'color'=>$color,'dark'=>$dark];
+}
+$cap_theme = capsule_theme($vault['capsule_color']??'#FF6B5B', $vault['capsule_design']??'default');
+
 function ini(string $n): string { return strtoupper(substr($n,0,2)); }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -86,7 +109,7 @@ body{
   font-family:'Nunito',sans-serif;
   min-height:100vh;display:flex;align-items:center;justify-content:center;
   overflow:hidden;cursor:default;
-  background:linear-gradient(145deg,#FF9A8B 0%,#FF6B5B 45%,#E8503F 100%);
+  background:<?= $cap_theme['gradient'] ?>;
   position:relative;
 }
 .bg-orb{position:fixed;border-radius:50%;pointer-events:none;filter:blur(90px);animation:drift ease-in-out infinite}
@@ -256,7 +279,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 .b-stat{background:var(--surf);color:var(--txt2);border:1px solid var(--bdr)}
 .story-box{background:var(--surf);border-radius:24px;padding:24px;margin-bottom:24px;border:1px solid var(--bdr)}
 .story-text{font-size:1rem;line-height:1.8;color:var(--txt2);font-weight:500;white-space:pre-wrap;word-break:break-word}
-.story-text::first-letter{font-family:'Sora',sans-serif;font-size:3rem;font-weight:900;color:var(--coral);float:left;line-height:.8;margin:0 8px 0 0}
+.story-text::first-letter{font-family:'Sora',sans-serif;font-size:3rem;font-weight:900;color:<?= htmlspecialchars($cap_theme['color']) ?>;float:left;line-height:.8;margin:0 8px 0 0}
 .sec-title{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800;color:var(--txt);margin-bottom:16px}
 .gal{display:grid;gap:12px;margin-bottom:30px}
 .gal.g1{grid-template-columns:1fr}
@@ -302,7 +325,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 .ci-send:disabled{opacity:.5;pointer-events:none;box-shadow:none}
 
 /* RIGHT PANEL */
-.r-panel{width:320px;min-width:320px;background:var(--coral);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px rgba(255,107,91,.3);flex-shrink:0;position:relative;}
+.r-panel{width:320px;min-width:320px;background:<?= $cap_theme['gradient'] ?>;border-radius:28px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.25);flex-shrink:0;position:relative;}
 .r-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.12) 0%,transparent 60%),radial-gradient(circle at 10% 80%,rgba(255,255,255,.08) 0%,transparent 50%);pointer-events:none;z-index:0;}
 .rp-inner{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding:30px 24px;overflow-y:auto;scrollbar-width:none;}
 .rp-inner::-webkit-scrollbar{display:none}
@@ -310,7 +333,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 .rp-acts{display:flex;gap:10px;margin-bottom:24px}
 .rp-btn{flex:1;padding:12px;border-radius:16px;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;cursor:none;border:1.5px solid rgba(255,255,255,.3);transition:all .3s var(--easing);text-align:center;background:rgba(255,255,255,.2);color:#fff;}
 .rp-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
-.rp-btn.on-like{background:#fff;color:var(--coral);box-shadow:0 8px 24px rgba(0,0,0,.15);border-color:#fff}
+.rp-btn.on-like{background:#fff;color:<?= htmlspecialchars($cap_theme['color']) ?>;box-shadow:0 8px 24px rgba(0,0,0,.15);border-color:#fff}
 .rp-btn.on-save{background:var(--gold);color:#000;box-shadow:0 8px 24px rgba(0,0,0,.15);border-color:var(--gold)}
 .rp-card{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:16px;backdrop-filter:blur(10px);margin-bottom:20px}
 .rp-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.15)}
@@ -406,7 +429,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
         <div>
           <div class="hero-title"><?= htmlspecialchars($vault['title']) ?></div>
           <div class="hero-badges">
-            <span class="badge b-mood"><?= $mico ?> <?= htmlspecialchars($vault['mood']) ?></span>
+            <span class="badge b-mood" style="background:<?= htmlspecialchars($cap_theme['color']) ?>22;color:<?= htmlspecialchars($cap_theme['color']) ?>"><?= $mico ?> <?= htmlspecialchars($vault['mood']) ?></span>
             <span class="badge b-stat">📅 Unlocked <?= date('M j, Y', strtotime($vault['unlock_date'])) ?></span>
             <span class="badge b-stat">👁️ <?= ucfirst($vault['visibility']) ?></span>
           </div>
@@ -416,7 +439,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       <?php if (!empty($vault['cover_path'])): ?>
         <img class="hero-cover" src="../../<?= htmlspecialchars($vault['cover_path']) ?>" alt="cover">
       <?php else: ?>
-        <div class="hero-ph"><?= $mico ?></div>
+        <div class="hero-ph" style="background:<?= $cap_theme['gradient'] ?>;color:<?= $cap_theme['text'] ?>"><?= $mico ?></div>
       <?php endif; ?>
 
       <?php if (!empty($vault['story'])): ?>

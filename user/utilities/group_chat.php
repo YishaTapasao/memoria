@@ -10,7 +10,7 @@ $gid      = (int)($_GET['id'] ?? 0);
 // ── AJAX: get vaults for share picker ─────────────────────
 if (isset($_GET['get_vaults'])) {
     header('Content-Type: application/json');
-    $s = $pdo->prepare("SELECT id,title,mood,unlock_date,(unlock_date<=NOW()) AS is_open FROM vaults WHERE user_id=? AND is_archived=0 ORDER BY created_at DESC LIMIT 20");
+    $s = $pdo->prepare("SELECT id,title,mood,unlock_date,capsule_color,capsule_design,(unlock_date<=NOW()) AS is_open FROM vaults WHERE user_id=? AND is_archived=0 AND status IN ('sealed','opened') ORDER BY created_at DESC LIMIT 20");
     $s->execute([$uid]); echo json_encode($s->fetchAll(PDO::FETCH_ASSOC)); exit;
 }
 
@@ -37,16 +37,22 @@ if (isset($_GET['search_friends_for_group'])) {
 
 // ── VAULT BUBBLE HELPER ───────────────────────────────────
 function vault_bubble(PDO $pdo, int $vid, string $vtitle): string {
-    $s = $pdo->prepare("SELECT id,title,mood,unlock_date,(unlock_date<=NOW()) AS is_open FROM vaults WHERE id=? AND is_archived=0");
+    $s = $pdo->prepare("SELECT id,title,mood,unlock_date,capsule_color,capsule_design,(unlock_date<=NOW()) AS is_open FROM vaults WHERE id=? AND is_archived=0");
     $s->execute([$vid]); $v = $s->fetch(PDO::FETCH_ASSOC);
     $mico = ['Happy'=>'😊','Sad'=>'😢','Excited'=>'🎉','Nostalgic'=>'🥹','Hopeful'=>'✨','Angry'=>'😤'];
     if (!$v) return '<div class="vb vb-gone"><span class="vb-label">📤 Shared Vault</span><span class="vb-ico">❌</span><span class="vb-title">'.htmlspecialchars($vtitle).'</span><span class="vb-meta">No longer available</span></div>';
-    $ico   = $mico[$v['mood']] ?? '💜';
-    $title = htmlspecialchars($v['title']);
-    $udate = date('M j, Y', strtotime($v['unlock_date']));
+    $ico    = $mico[$v['mood']] ?? '💜';
+    $title  = htmlspecialchars($v['title']);
+    $color  = htmlspecialchars($v['capsule_color'] ?? '#FF6B5B');
+    $unlock_ts = strtotime($v['unlock_date']);
     if ((int)$v['is_open'])
-        return '<a href="view_vault.php?id='.(int)$v['id'].'" class="vb vb-open"><span class="vb-label">📤 Shared Vault</span><span class="vb-ico">'.$ico.'</span><span class="vb-title">'.$title.'</span><span class="vb-meta">🔓 Open · Click to view →</span></a>';
-    return '<div class="vb vb-locked"><span class="vb-label">📤 Shared Vault</span><span class="vb-ico">🔒</span><span class="vb-title">'.$title.'</span><span class="vb-meta">⏳ Unlocks '.$udate.'</span></div>';
+        return '<a href="view_vault.php?id='.(int)$v['id'].'" class="vb vb-open" style="border-top:3px solid '.$color.'"><span class="vb-label" style="color:'.$color.'">📤 Shared Vault</span><span class="vb-ico">'.$ico.'</span><span class="vb-title">'.$title.'</span><span class="vb-meta">🔓 Open · Click to view →</span></a>';
+    $diff=max(0,$unlock_ts-time());
+    $d=str_pad((int)floor($diff/86400),2,'0',STR_PAD_LEFT);
+    $h=str_pad((int)floor(($diff%86400)/3600),2,'0',STR_PAD_LEFT);
+    $m=str_pad((int)floor(($diff%3600)/60),2,'0',STR_PAD_LEFT);
+    $sec=str_pad((int)($diff%60),2,'0',STR_PAD_LEFT);
+    return '<div class="vb vb-locked" data-unlock="'.$unlock_ts.'" style="border-top:3px solid '.$color.'"><span class="vb-label" style="color:'.$color.'">📤 Shared Vault</span><span class="vb-ico">🔒</span><span class="vb-title">'.$title.'</span><div class="vb-cd"><span class="vb-cu"><b>'.$d.'</b><small>D</small></span><span class="vb-cu"><b>'.$h.'</b><small>H</small></span><span class="vb-cu"><b>'.$m.'</b><small>M</small></span><span class="vb-cu"><b>'.$sec.'</b><small>S</small></span></div></div>';
 }
 
 // ── MY GROUPS (Dynamically hide cleared chats) ────────────
@@ -319,7 +325,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 .btn-unsend:hover{opacity:1 !important;text-decoration:underline;}
 
 /* vault bubble */
-.vb{background:var(--coral-l);border:1.5px solid rgba(255,107,91,.25);border-radius:14px;padding:.8rem 1rem;max-width:220px;display:flex;flex-direction:column;gap:.2rem;text-decoration:none}
+.vb{background:var(--coral-l);border:1.5px solid rgba(255,107,91,.25);border-radius:14px;padding:.8rem 1rem;max-width:220px;display:flex;flex-direction:column;gap:.2rem;text-decoration:none;border-top:3px solid var(--coral)}
 .vb-open:hover{border-color:var(--coral);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,107,91,.15)}
 .vb-locked{background:var(--surf);border-color:var(--bdr);opacity:.8}
 .vb-gone{background:var(--surf);border-color:var(--bdr);opacity:.55}
@@ -327,6 +333,10 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 .vb-ico{font-size:1.4rem}
 .vb-title{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:800;color:var(--txt)}
 .vb-meta{font-size:.66rem;color:var(--txt2)}
+.vb-cd{display:flex;gap:4px;margin-top:5px}
+.vb-cu{background:rgba(0,0,0,.06);border-radius:6px;padding:2px 5px;text-align:center;min-width:28px}
+.vb-cu b{font-family:'Sora',sans-serif;font-size:.72rem;font-weight:800;color:var(--txt);display:block;line-height:1}
+.vb-cu small{font-size:.48rem;font-weight:800;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em}
 
 /* input area */
 .input-area{padding:.85rem 1.2rem 1rem;border-top:1px solid rgba(0,0,0,.04);flex-shrink:0}
@@ -844,7 +854,7 @@ function openShareModal(){
       const mico={Happy:'😊',Sad:'😢',Excited:'🎉',Nostalgic:'🥹',Hopeful:'✨',Angry:'😤'};
       if(!data.length){document.getElementById('vaultPickList').innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--txt3);font-size:.8rem">No vaults to share.</div>';return;}
       document.getElementById('vaultPickList').innerHTML=data.map(v=>`
-        <div class="vp-item" onclick="selectVault(${v.id},this)">
+        <div class="vp-item" onclick="selectVault(${v.id},this)" style="border-left:3px solid ${v.capsule_color||'#FF6B5B'}">
           <span class="vp-ico">${mico[v.mood]||'💜'}</span>
           <div class="vp-info">
             <div class="vp-title">${v.title.replace(/</g,'&lt;')}</div>
@@ -885,6 +895,22 @@ function toggleMembers() { mpMini=!mpMini; localStorage.setItem('mp-mini',mpMini
 applyMP();
 const toast=document.getElementById('toast');
 if(toast) setTimeout(()=>toast.classList.remove('show'),3500);
+
+/* vault bubble countdown ticker */
+(function vbTick(){
+  document.querySelectorAll('.vb-locked[data-unlock]').forEach(el=>{
+    const unlock=parseInt(el.dataset.unlock)*1000;
+    const diff=Math.max(0,Math.floor((unlock-Date.now())/1000));
+    const cups=el.querySelectorAll('.vb-cu b');
+    if(cups.length===4){
+      cups[0].textContent=String(Math.floor(diff/86400)).padStart(2,'0');
+      cups[1].textContent=String(Math.floor((diff%86400)/3600)).padStart(2,'0');
+      cups[2].textContent=String(Math.floor((diff%3600)/60)).padStart(2,'0');
+      cups[3].textContent=String(diff%60).padStart(2,'0');
+    }
+  });
+  setTimeout(vbTick,1000);
+})();
 </script>
 </body>
 </html>

@@ -73,6 +73,14 @@ $lc=$pdo->prepare("SELECT COALESCE(SUM(x.c),0) FROM (SELECT COUNT(*) c FROM vaul
 $rb=$pdo->prepare("SELECT achievement_icon,achievement_name FROM achievements WHERE user_id=? ORDER BY unlocked_at DESC LIMIT 8");
 $rb->execute([$profile_id]);$badges=$rb->fetchAll();
 
+// capsule style data — designs and colors this user has used publicly
+$cap_d=$pdo->prepare("SELECT capsule_design, COUNT(*) as cnt FROM vaults WHERE user_id=? AND visibility='public' AND status='opened' AND is_archived=0 GROUP BY capsule_design");
+$cap_d->execute([$profile_id]); $cap_designs=$cap_d->fetchAll(PDO::FETCH_KEY_PAIR);
+$cap_c=$pdo->prepare("SELECT DISTINCT capsule_color FROM vaults WHERE user_id=? AND visibility='public' AND status='opened' AND is_archived=0 ORDER BY created_at DESC LIMIT 12");
+$cap_c->execute([$profile_id]); $cap_colors=$cap_c->fetchAll(PDO::FETCH_COLUMN);
+$has_capsule_style = (count($cap_designs) > 1 || (count($cap_designs)===1 && !isset($cap_designs['default']))) || count($cap_colors) > 0;
+$design_label_map=['default'=>['Classic','🛡️'],'classic'=>['Vintage','📜'],'pastel'=>['Pastel','🌸'],'midnight'=>['Midnight','🌙'],'aurora'=>['Aurora','🌌'],'obsidian'=>['Obsidian','🖤'],'sakura'=>['Sakura','🌺']];
+
 // viewer nav counts
 $nc=$pdo->prepare("SELECT COUNT(*) FROM notifications WHERE user_id=? AND is_read=0");$nc->execute([$viewer_id]);$notif_count=(int)$nc->fetchColumn();
 $mc=$pdo->prepare("SELECT COUNT(*) FROM messages WHERE receiver_id=? AND is_read=0");$mc->execute([$viewer_id]);$msg_count=(int)$mc->fetchColumn();
@@ -91,6 +99,27 @@ $mood_bg   = ['Happy'=>'#FFF4E0','Sad'=>'#EAF4FF','Excited'=>'#FFE8E4','Nostalgi
 
 function ini(string $n):string{return strtoupper(substr($n,0,2));}
 function ts(string $dt):string{$d=time()-strtotime($dt);if($d<60)return 'just now';if($d<3600)return floor($d/60).'m ago';if($d<86400)return floor($d/3600).'h ago';if($d<604800)return floor($d/86400).'d ago';return date('M j, Y',strtotime($dt));}
+function capsule_theme(string $color='#FF6B5B', string $design='default'):array{
+    $hex=ltrim($color,'#');
+    if(strlen($hex)!==6)$hex='FF6B5B';
+    $r=hexdec(substr($hex,0,2));$g=hexdec(substr($hex,2,2));$b=hexdec(substr($hex,4,2));
+    $lum=(0.299*$r+0.587*$g+0.114*$b)/255;
+    $text=$lum>0.55?'#222222':'#ffffff';
+    $dark='#'.sprintf('%02x%02x%02x',max(0,(int)($r*0.6)),max(0,(int)($g*0.6)),max(0,(int)($b*0.6)));
+    $grads=[
+        'default'  =>"linear-gradient(135deg,{$color} 0%,{$dark} 100%)",
+        'classic'  =>"linear-gradient(145deg,#f5e6c8 0%,{$color}88 60%,{$dark}cc 100%)",
+        'pastel'   =>"linear-gradient(135deg,{$color}66 0%,#fff4f4 60%,{$color}44 100%)",
+        'midnight' =>"linear-gradient(145deg,#0f0f1a 0%,{$color}99 50%,#1a1a2e 100%)",
+        'aurora'   =>"linear-gradient(135deg,{$color} 0%,#7c3aedaa 50%,{$dark} 100%)",
+        'obsidian' =>"linear-gradient(145deg,#111111 0%,{$color}77 60%,#1a1a1a 100%)",
+        'sakura'   =>"linear-gradient(135deg,{$color}88 0%,#fce4ec 50%,{$color}55 100%)",
+    ];
+    $grad=$grads[$design]??$grads['default'];
+    if(in_array($design,['midnight','obsidian']))$text='#ffffff';
+    if($design==='pastel'||$design==='classic')$text='#333333';
+    return['gradient'=>$grad,'text'=>$text,'color'=>$color,'dark'=>$dark];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -329,6 +358,15 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 .rp-btn.danger{background:rgba(226,75,74,.25);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
 .rp-btn.danger:hover{background:rgba(226,75,74,.45)}
 
+/* ── Capsule Style Section ── */
+.capsule-style-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.cs-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:100px;background:var(--white);border:1.5px solid var(--bdr);font-size:.72rem;font-weight:700;color:var(--txt2);transition:all .2s var(--easing)}
+.cs-pill:hover{border-color:var(--coral-l);color:var(--coral);transform:translateY(-1px)}
+.cs-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.12);border:2px solid rgba(255,255,255,.7)}
+.cs-colors{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.cs-color-dot{width:22px;height:22px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12);border:2.5px solid var(--white);transition:transform .2s var(--easing);cursor:default}
+.cs-color-dot:hover{transform:scale(1.22)}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.r-panel{display:none}.root{padding:8px;gap:8px}}
 @media(max-width:600px){.l-sidebar{display:none}}
@@ -498,24 +536,45 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       </div>
       <?php endif;?>
 
+      <!-- capsule style section — only if user has used styled vaults publicly -->
+      <?php if($has_capsule_style): ?>
+      <div class="sec-hd" style="margin-top:<?=$badges?'22px':'0'?>">
+        <span class="sec-title">🎨 Capsule Style</span>
+        <span class="sec-badge"><?=array_sum($cap_designs)?> vault<?=array_sum($cap_designs)!==1?'s':''?></span>
+      </div>
+      <div class="capsule-style-row">
+        <?php foreach($cap_designs as $dk => $cnt):
+          [$dlabel,$dico] = $design_label_map[$dk] ?? ['Custom','🎨'];
+        ?>
+          <div class="cs-pill"><?=$dico?> <?=$dlabel?> <span style="color:var(--txt3);font-weight:600">&times;<?=$cnt?></span></div>
+        <?php endforeach; ?>
+      </div>
+      <?php if(!empty($cap_colors)): ?>
+      <div class="cs-colors">
+        <?php foreach($cap_colors as $col): ?>
+          <div class="cs-color-dot" style="background:<?=htmlspecialchars($col)?>" title="<?=htmlspecialchars($col)?>"></div>
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
+      <?php endif; ?>
+
       <!-- public vaults -->
       <div class="sec-hd" style="<?=$badges?'':'margin-top:0'?>">
         <span class="sec-title">🌍 Public Vaults</span>
         <span class="sec-badge"><?=count($public_vaults)?></span>
       </div>
 
-      <?php if($public_vaults):
-        $phs=['ph1','ph2','ph3','ph4'];
-      ?>
+      <?php if($public_vaults): ?>
       <div class="vault-grid">
       <?php foreach($public_vaults as $i=>$v):
           $mico=$mood_ico[$v['mood']]??'💜';
+          $ctheme=capsule_theme($v['capsule_color']??'#FF6B5B',$v['capsule_design']??'default');
       ?>
-      <a href="view_vault.php?id=<?=$v['id']?>" class="vc" style="animation-delay:<?=.04*min($i,10)?>s">
+      <a href="view_vault.php?id=<?=$v['id']?>" class="vc" style="animation-delay:<?=.04*min($i,10)?>s;border-top:3px solid <?=htmlspecialchars($v['capsule_color']??'#FF6B5B')?>">
         <?php if(!empty($v['cover_path'])):?>
           <img class="vc-cover" src="../../<?=htmlspecialchars($v['cover_path'])?>" onerror="this.style.display='none'">
         <?php else:?>
-          <div class="vc-ph <?=$phs[$i%4]?>"><?=$mico?></div>
+          <div class="vc-ph" style="background:<?=$ctheme['gradient']?>;color:<?=$ctheme['text']?>"><?=$mico?></div>
         <?php endif;?>
         <div class="vc-body">
           <div class="vc-row">
@@ -548,12 +607,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       <div class="vault-grid">
         <?php foreach($friends_vaults as $i=>$v):
             $mico=$mood_ico[$v['mood']]??'💜';
+            $ctheme=capsule_theme($v['capsule_color']??'#FF6B5B',$v['capsule_design']??'default');
         ?>
-        <a href="view_vault.php?id=<?=$v['id']?>" class="vc" style="animation-delay:<?=.04*min($i,10)?>s">
+        <a href="view_vault.php?id=<?=$v['id']?>" class="vc" style="animation-delay:<?=.04*min($i,10)?>s;border-top:3px solid <?=htmlspecialchars($v['capsule_color']??'#FF6B5B')?>">
           <?php if(!empty($v['cover_path'])):?>
             <img class="vc-cover" src="../../<?=htmlspecialchars($v['cover_path'])?>" onerror="this.style.display='none'">
           <?php else:?>
-            <div class="vc-ph <?=$phs[$i%4]?>"><?=$mico?></div>
+            <div class="vc-ph" style="background:<?=$ctheme['gradient']?>;color:<?=$ctheme['text']?>"><?=$mico?></div>
           <?php endif;?>
           <div class="vc-body">
             <div class="vc-row">
@@ -613,6 +673,14 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
         <?=$border_label?> Border
       </div>
       <?php endif;?>
+      <?php if(!empty($cap_colors)): ?>
+      <div class="rp-border-pill" style="margin-top:4px;flex-wrap:wrap;gap:4px;justify-content:center;max-width:200px">
+        <?php foreach(array_slice($cap_colors,0,5) as $col): ?>
+          <div style="width:10px;height:10px;border-radius:50%;background:<?=htmlspecialchars($col)?>;box-shadow:0 1px 3px rgba(0,0,0,.2);border:1.5px solid rgba(255,255,255,.6);flex-shrink:0"></div>
+        <?php endforeach; ?>
+        <span style="font-size:.6rem;color:rgba(255,255,255,.75);font-weight:700">Capsule Colors</span>
+      </div>
+      <?php endif; ?>
     </div>
 
     <!-- stats 2x2 -->
