@@ -129,7 +129,7 @@ function ts(string $dt): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Friends — TimeVaulth</title>
+<title>Friends — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -340,13 +340,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"              class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"              class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"                   class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -440,7 +440,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
           </div>
           <div class="req-info">
             <div class="req-name">@<?=htmlspecialchars(explode('@',$r['username'])[0])?></div>
-            <div class="req-meta"><?=$r['vault_count']?> vaults · <?=$r['streak_count']>0?'🔥 '.$r['streak_count'].'d streak · ':''?>Sent <?=ts($r['created_at'])?></div>
+            <div class="req-meta"><?=$r['vault_count']?> capsules · <?=$r['streak_count']>0?'🔥 '.$r['streak_count'].'d streak · ':''?>Sent <?=ts($r['created_at'])?></div>
           </div>
           <div class="req-btns">
             <a href="../core/friends_logic.php?action=accept&id=<?=$r['fid']?>" class="req-accept">✓ Accept</a>
@@ -478,7 +478,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
           <?php if(!empty($f['equipped_title'])):?><div class="fc-title">✨ <?=htmlspecialchars($f['equipped_title'])?></div><?php endif;?>
           <?php if($f['streak_count']>0):?><div class="fc-streak">🔥 <?=$f['streak_count']?>d streak</div><?php endif;?>
           <div class="fc-stats">
-            <span class="fc-stat">🛡️ <?=$f['vault_count']?> vaults</span>
+            <span class="fc-stat">🛡️ <?=$f['vault_count']?> capsules</span>
             <span class="fc-stat">👥 since <?=date('M Y',strtotime($f['friends_since']))?></span>
           </div>
           <div class="fc-actions">
@@ -515,7 +515,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
           </div>
           <div class="req-info">
             <div class="req-name">@<?=htmlspecialchars(explode('@',$r['username'])[0])?></div>
-            <div class="req-meta"><?=$r['vault_count']?> vaults · sent <?=ts($r['created_at'])?></div>
+            <div class="req-meta"><?=$r['vault_count']?> capsules · sent <?=ts($r['created_at'])?></div>
           </div>
           <div class="req-btns">
             <a href="../core/friends_logic.php?action=accept&id=<?=$r['fid']?>" class="req-accept">✓ Accept</a>
@@ -570,7 +570,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
             <?php if(!empty($s['avatar_path'])):?><img src="../../<?=htmlspecialchars($s['avatar_path'])?>" alt=""><?php else:?><?=ini($s['username'])?><?php endif;?>
           </div>
           <div class="sg-name">@<?=htmlspecialchars(explode('@',$s['username'])[0])?></div>
-          <div class="sg-meta"><?=$s['vault_count']?> vaults<?=$s['streak_count']>0?' · 🔥 '.$s['streak_count'].'d':''?></div>
+          <div class="sg-meta"><?=$s['vault_count']?> capsules<?=$s['streak_count']>0?' · 🔥 '.$s['streak_count'].'d':''?></div>
           <form action="../core/friends_logic.php" method="POST">
             <input type="hidden" name="action" value="send">
             <input type="hidden" name="friend_username" value="<?=htmlspecialchars($s['username'])?>">
@@ -695,7 +695,7 @@ addInput.addEventListener('input',function(){
           return `<div class="sd-item">
             <div class="sd-av">${ini}</div>
             <div class="sd-name">@${u.username}</div>
-            <div class="sd-meta">${u.vault_count} vaults${u.streak_count>0?' · 🔥'+u.streak_count+'d':''}</div>
+            <div class="sd-meta">${u.vault_count} capsules${u.streak_count>0?' · 🔥'+u.streak_count+'d':''}</div>
             ${actionBtn}
           </div>`;
         }).join('');

@@ -151,7 +151,7 @@ function diff_label(int $ts): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calendar — TimeVaulth</title>
+<title>Calendar — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -404,13 +404,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"              class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"              class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"                   class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -570,7 +570,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       <?php else:?>
       <div style="text-align:center;padding:1.2rem;color:var(--txt3)">
         <div style="font-size:1.8rem;margin-bottom:.4rem">📭</div>
-        <div style="font-size:.8rem;font-weight:700;color:var(--txt2);margin-bottom:.6rem">No vaults on this day</div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--txt2);margin-bottom:.6rem">No capsules on this day</div>
         <a href="vault_form.php" style="font-size:.75rem;font-weight:700;color:var(--coral);text-decoration:none">➕ Seal a vault →</a>
       </div>
       <?php endif;?>
@@ -669,8 +669,8 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     else:?>
     <div style="text-align:center;padding:4rem;color:var(--txt3)">
       <div style="font-size:3rem;margin-bottom:.6rem">📋</div>
-      <div style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;color:var(--txt2);margin-bottom:.4rem">No vaults match your filters</div>
-      <a href="vault_form.php" style="font-size:.78rem;font-weight:700;color:var(--coral);text-decoration:none">➕ Seal your first vault →</a>
+      <div style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;color:var(--txt2);margin-bottom:.4rem">No capsules match your filters</div>
+      <a href="vault_form.php" style="font-size:.78rem;font-weight:700;color:var(--coral);text-decoration:none">➕ Seal your first capsule →</a>
     </div>
     <?php endif;?>
 
@@ -729,7 +729,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     <?php endif;?>
     <div class="rp-cta">
       <a href="vault_form.php" class="rp-btn solid">➕ Seal New Vault</a>
-      <a href="my_vaults.php"  class="rp-btn ghost">🛡️ My Vaults</a>
+      <a href="my_vaults.php"  class="rp-btn ghost">🛡️ My Capsules</a>
     </div>
   </div>
 </div>

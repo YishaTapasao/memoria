@@ -57,7 +57,7 @@ function capsule_theme(string $color='#FF6B5B',string $design='default'):array{
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard — TimeVaulth</title>
+<title>Dashboard — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -182,7 +182,6 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 .mc-body::-webkit-scrollbar{width:4px}
 .mc-body::-webkit-scrollbar-thumb{background:var(--coral-l);border-radius:10px}
 
-/* FRIENDS ROW */
 .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:12px}
 .sec-title{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;color:var(--txt)}
 .sec-tabs{display:flex;gap:0;margin-left:4px}
@@ -191,26 +190,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 .stab.on{color:var(--coral);font-weight:800}
 .sec-link{margin-left:auto;font-size:.73rem;font-weight:700;color:var(--coral);text-decoration:none}
 .sec-link:hover{opacity:.7}
-.friends-row{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
-.friends-row::-webkit-scrollbar{display:none}
-.fr-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;text-decoration:none;cursor:none}
-.fr-av-wrap{position:relative}
-.fr-av{
-  width:58px;height:58px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-  box-shadow:0 4px 14px rgba(255,107,91,.2);
-  transition:transform .3s var(--easing),box-shadow .3s var(--easing);
-}
-.fr-av-inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--coral),#FF9A8B);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;color:#fff;overflow:hidden}
-.fr-av-inner img{width:100%;height:100%;object-fit:cover}
-.fr-item:hover .fr-av{transform:translateY(-4px);box-shadow:0 10px 24px rgba(255,107,91,.3)}
-.fr-online{position:absolute;bottom:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:2.5px solid var(--white)}
-.fr-name{font-size:.67rem;font-weight:700;color:var(--txt2);text-align:center;max-width:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fr-add-av{width:58px;height:58px;border-radius:50%;background:var(--surf);border:2px dashed var(--bdr);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .3s var(--easing)}
-.fr-item:hover .fr-add-av{background:var(--coral-l);border-color:var(--coral)}
 
-/* VAULTS GRID */
 .vault-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .vc{background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);border:1.5px solid var(--bdr);transition:all .3s var(--easing);text-decoration:none;display:block;position:relative;}
 .vc:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(255,107,91,.16);border-color:rgba(255,107,91,.25)}
@@ -278,7 +258,6 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 .l-sidebar{animation:fadeUp .5s var(--easing) both}
 .main-card{animation:fadeUp .5s .08s var(--easing) both}
 .r-panel{animation:fadeUp .5s .16s var(--easing) both}
-.fr-item{animation:fadeUp .4s var(--easing) both}
 .vc{animation:fadeUp .45s var(--easing) both}
 
 @media(max-width:900px){.r-panel{display:none}.root{padding:8px;gap:8px}}
@@ -295,14 +274,14 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle" title="Expand nav">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
 
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="dashboard.php"               class="ls-icon on" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="utilities/my_vaults.php"     class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="utilities/vault_form.php"    class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="utilities/my_vaults.php"     class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="utilities/vault_form.php"    class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="utilities/feeds.php"         class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -347,10 +326,10 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
     <div class="mc-title">Dashboard</div>
     <form class="mc-search" method="GET" action="utilities/feeds.php">
       <span class="mc-search-ico">🔍</span>
-      <input type="text" name="q" placeholder="Search vaults, people…" autocomplete="off">
+      <input type="text" name="q" placeholder="Search capsules, people…" autocomplete="off">
     </form>
     <div class="mc-spacer"></div>
-    <a href="utilities/vault_form.php" class="mc-plus" title="New Vault">＋</a>
+    <a href="utilities/vault_form.php" class="mc-plus" title="New Capsule">＋</a>
 
     <!-- bell + dropdown -->
     <div class="bell-wrap">
@@ -395,11 +374,11 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
     <!-- greeting + stats pills -->
     <div style="margin-bottom:18px;animation:fadeUp .45s var(--easing) both">
       <div style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800;color:var(--txt)"><?= tg() ?>, <?= htmlspecialchars(explode('@',$username)[0]) ?>! 👋</div>
-      <div style="font-size:.78rem;color:var(--txt3);margin-top:.18rem;font-weight:600"><?= $user['streak_count']>0?'🔥 '.$user['streak_count'].'-day streak · '.$vault_count.' vault'.($vault_count!=1?'s':'').' sealed':'Welcome back to TimeVaulth' ?></div>
+      <div style="font-size:.78rem;color:var(--txt3);margin-top:.18rem;font-weight:600"><?= $user['streak_count']>0?'🔥 '.$user['streak_count'].'-day streak · '.$vault_count.' vault'.($vault_count!=1?'s':'').' sealed':'Welcome back to Memoria' ?></div>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:10px">
         <?php
         $pills=[
-          ['🛡️',$vault_count,'Vaults','utilities/my_vaults.php'],
+          ['🛡️',$vault_count,'Capsules','utilities/my_vaults.php'],
           ['👥',$friend_count,'Friends','utilities/friends.php'],
           ['🏆',$badge_count,'Badges','utilities/achievements.php'],
           ['⭐',number_format($user['total_points']),'Points','utilities/leaderboard.php'],
@@ -417,56 +396,9 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       </div>
     </div>
 
-    <!-- FRIENDS ROW -->
+    <!-- RECENT CAPSULES -->
     <div class="sec-head" style="animation:fadeUp .45s .06s var(--easing) both">
-      <span class="sec-title">Your Network</span>
-      <div class="sec-tabs">
-        <button class="stab on" onclick="setFTab(this,'all')">Recent</button>
-        <button class="stab" onclick="setFTab(this,'streak')">Most Active</button>
-      </div>
-      <a href="utilities/friends.php" class="sec-link">See all →</a>
-    </div>
-
-    <div class="friends-row" style="animation:fadeUp .45s .1s var(--easing) both">
-      <!-- My Vault bubble -->
-      <a href="utilities/vault_form.php" class="fr-item">
-        <div class="fr-av-wrap">
-          <div class="fr-av" style="background:<?= $self_brd ?>;padding:2.5px">
-            <div class="fr-av-inner">
-              <?php if(!empty($user['avatar_path'])): ?><img src="../<?= htmlspecialchars($user['avatar_path']) ?>" alt=""><?php else: ?><?= ai($username) ?><?php endif; ?>
-            </div>
-          </div>
-          <div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-radius:50%;background:var(--coral);border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;font-weight:900">＋</div>
-        </div>
-        <span class="fr-name" style="color:var(--coral);font-weight:800">My Vault</span>
-      </a>
-
-      <?php foreach($friends as $i=>$f):
-        $fbrd = $border_css[$f['equipped_border']??'border-none'] ?? $border_css['border-none'];
-      ?>
-      <a href="utilities/user_profile.php?id=<?= $f['id'] ?>" class="fr-item" style="animation-delay:<?= .05*$i ?>s" data-streak="<?= $f['streak_count'] ?>">
-        <div class="fr-av-wrap">
-          <div class="fr-av" style="background:<?= $fbrd ?>;padding:2.5px">
-            <div class="fr-av-inner">
-              <?php if(!empty($f['avatar_path'])): ?><img src="../<?= htmlspecialchars($f['avatar_path']) ?>" alt=""><?php else: ?><?= ai($f['username']) ?><?php endif; ?>
-            </div>
-          </div>
-          <?php if($f['streak_count']>0): ?><div class="fr-online"></div><?php endif; ?>
-        </div>
-        <span class="fr-name">@<?= htmlspecialchars(explode('@',$f['username'])[0]) ?></span>
-      </a>
-      <?php endforeach; ?>
-      <?php if(!$friends): ?>
-      <a href="utilities/friends.php" class="fr-item">
-        <div class="fr-av-wrap"><div class="fr-add-av">➕</div></div>
-        <span class="fr-name" style="color:var(--txt3)">Add Friend</span>
-      </a>
-      <?php endif; ?>
-    </div>
-
-    <!-- RECENT VAULTS -->
-    <div class="sec-head" style="animation:fadeUp .45s .14s var(--easing) both">
-      <span class="sec-title">Recent Vaults</span>
+      <span class="sec-title">Recent Capsules</span>
       <div class="sec-tabs">
         <button class="stab on" onclick="setVTab(this,'all')">All</button>
         <button class="stab" onclick="setVTab(this,'open')">Open</button>
@@ -509,9 +441,9 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       <?php endforeach; else: ?>
       <div class="empty-g">
         <span>🛡️</span>
-        <h3>No vaults yet</h3>
+        <h3>No capsules yet</h3>
         <p style="font-size:.76rem">Seal your first memory and lock it in time.</p>
-        <a href="utilities/vault_form.php" class="empty-btn">➕ Seal First Vault</a>
+        <a href="utilities/vault_form.php" class="empty-btn">➕ Seal First Capsule</a>
       </div>
       <?php endif; ?>
     </div>
@@ -573,7 +505,7 @@ if($next_vault){
         <div class="rp-stat">
           <span class="rp-stat-ico">🛡️</span>
           <span class="rp-stat-val"><?= $vault_count ?></span>
-          <span class="rp-stat-lbl">Vaults</span>
+          <span class="rp-stat-lbl">Capsules</span>
         </div>
       </div>
 
@@ -586,7 +518,7 @@ if($next_vault){
 
       <div class="rp-btns">
         <a href="utilities/view_vault.php?id=<?= $next_vault['id'] ?>" class="rp-btn solid">🔒 View This Vault</a>
-        <a href="utilities/my_vaults.php" class="rp-btn ghost">📂 All My Vaults</a>
+        <a href="utilities/my_vaults.php" class="rp-btn ghost">📂 All My Capsules</a>
       </div>
     </div>
 
@@ -610,8 +542,8 @@ if($next_vault){
     <?php else: ?>
     <div class="rp-nonext">
       <div class="rp-nonext-ico">🎉</div>
-      <div class="rp-nonext-t">All vaults are open!</div>
-      <div class="rp-nonext-s">No sealed vaults remaining. Create a new memory to start a countdown.</div>
+      <div class="rp-nonext-t">All capsules are open!</div>
+      <div class="rp-nonext-s">No sealed capsules remaining. Create a new memory to start a countdown.</div>
       <a href="utilities/vault_form.php" class="rp-btn solid" style="width:100%">➕ Seal New Vault</a>
     </div>
     <?php endif; ?>
@@ -630,7 +562,7 @@ document.addEventListener('mousemove',e=>{
   dot.style.left=mx+'px';dot.style.top=my+'px';
 });
 (function t(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(t)})();
-document.querySelectorAll('a,button,.vc,.fr-item,.fr-add-av,.ls-icon,.rp-btn,.mc-plus').forEach(el=>{
+document.querySelectorAll('a,button,.vc,.ls-icon,.rp-btn,.mc-plus').forEach(el=>{
   el.addEventListener('mouseenter',()=>{ring.style.width='32px';ring.style.height='32px';dot.style.width='12px';dot.style.height='12px'});
   el.addEventListener('mouseleave',()=>{ring.style.width='26px';ring.style.height='26px';dot.style.width='9px';dot.style.height='9px'});
 });
@@ -654,15 +586,6 @@ function rpTab(btn,idx){
   document.getElementById('rpTab0').style.display=idx===0?'flex':'none';
   const t1=document.getElementById('rpTab1');
   if(t1) t1.style.display=idx===1?'flex':'none';
-}
-
-/* friends filter */
-function setFTab(btn,filter){
-  document.querySelectorAll('.sec-tabs .stab').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  document.querySelectorAll('.friends-row .fr-item[data-streak]').forEach(it=>{
-    it.style.display=(filter==='all'||parseInt(it.dataset.streak||0)>0)?'':'none';
-  });
 }
 
 /* vault filter */

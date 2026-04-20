@@ -139,10 +139,10 @@ $err_map=[
     'not_friend'          =>['👥 You can only share with friends.','red'],
     'notfound'            =>['❌ User or Group not found.','red'],
     'invalid'             =>['⚠️ Invalid request.','red'],
-    'already_sealed'      =>['🔒 This vault is already sealed.','red'],
-    'not_draft'           =>['📝 Only draft vaults can be sealed.','red'],
-    'private_no_collab'   =>['🔒 Private vaults cannot have collaborators.','red'],
-    'private_no_recipient'=>['🔒 Private vaults cannot have recipients.','red'],
+    'already_sealed'      =>['🔒 This capsule is already sealed.','red'],
+    'not_draft'           =>['📝 Only draft capsules can be sealed.','red'],
+    'private_no_collab'   =>['🔒 Private capsules cannot have collaborators.','red'],
+    'private_no_recipient'=>['🔒 Private capsules cannot have recipients.','red'],
 ];
 $toast=null;
 if ($msg_key && isset($toast_map[$msg_key])) $toast=$toast_map[$msg_key];
@@ -179,7 +179,7 @@ function parse_sg(string $raw):array{
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My Vaults — TimeVaulth</title>
+<title>My Capsules — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--coral:#FF6B5B;--coral-l:#FFE8E4;--coral-d:#E8503F;--peach:#FFF0ED;--white:#FFFFFF;--surf:#F8F8F8;--bdr:rgba(0,0,0,.07);--txt:#222;--txt2:#777;--txt3:#BDBDBD;--teal:#1D9E75;--teal-l:#E0F5EE;--gold:#F5A623;--red:#E24B4A;--easing:cubic-bezier(.25,1,.5,1)}
@@ -430,12 +430,12 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle" title="Expand nav">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"  class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"     class="ls-icon on" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
+    <a href="my_vaults.php"     class="ls-icon on" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
     <a href="vault_form.php"    class="ls-icon" data-t="New Draft">➕<span class="ls-lbl">New Draft</span></a>
     <a href="feeds.php"         class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
@@ -465,7 +465,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       </div>
       <div class="ls-selfinfo">
         <span class="ls-selfname"><?=htmlspecialchars(explode('@',$username)[0])?></span>
-        <span class="ls-selfrole">My Vaults</span>
+        <span class="ls-selfrole">My Capsules</span>
       </div>
     </a>
   </div>
@@ -474,7 +474,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
 <!-- MAIN CARD -->
 <div class="main-card">
   <div class="mc-top">
-    <div class="mc-title">🛡️ My Vaults</div>
+    <div class="mc-title">🛡️ My Capsules</div>
     <div class="mc-spacer"></div>
     <a href="vault_form.php" class="btn-cute <?=$limit_left===0?'disabled':''?>" style="padding:10px 20px;font-size:.8rem">➕ New Draft</a>
     <a href="../dashboard.php" class="mc-user">
@@ -506,7 +506,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       <div class="tb-left">
         <div class="search-wrap">
           <span class="search-ico">🔍</span>
-          <input class="search-input" id="vaultSearch" type="text" placeholder="Search vaults…">
+          <input class="search-input" id="vaultSearch" type="text" placeholder="Search capsules…">
         </div>
         <div class="filter-strip">
           <button class="ftab on" data-f="all">All</button>
@@ -595,7 +595,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
     <!-- ══ SEALED ══ -->
     <div class="vault-section" id="section-sealed">
       <div class="section-hd">
-        <h2 class="section-hd-title">🔒 Sealed Vaults</h2>
+        <h2 class="section-hd-title">🔒 Sealed Capsules</h2>
         <span class="section-count"><?=$sealed_count?> vault<?=$sealed_count!==1?'s':''?></span>
       </div>
       <div class="vault-grid" id="gridSealed">
@@ -666,7 +666,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       <?php endforeach; else:?>
         <div class="empty-state">
           <span style="font-size:3rem;display:block;margin-bottom:10px">🔒</span>
-          <h3>No sealed vaults</h3>
+          <h3>No sealed capsules</h3>
           <p style="font-size:.88rem;color:var(--txt2);font-weight:600">Seal a draft to lock it in time.</p>
         </div>
       <?php endif;?>
@@ -678,7 +678,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
     <!-- ══ OPENED ══ -->
     <div class="vault-section" id="section-opened">
       <div class="section-hd">
-        <h2 class="section-hd-title">🔓 Opened Vaults</h2>
+        <h2 class="section-hd-title">🔓 Opened Capsules</h2>
         <span class="section-count"><?=$opened_count?> vault<?=$opened_count!==1?'s':''?></span>
       </div>
       <div class="vault-grid" id="gridOpened">
@@ -742,8 +742,8 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
       <?php endforeach; else:?>
         <div class="empty-state">
           <span style="font-size:3rem;display:block;margin-bottom:10px">🔓</span>
-          <h3>No opened vaults yet</h3>
-          <p style="font-size:.88rem;color:var(--txt2);font-weight:600">Vaults appear here once their unlock date passes.</p>
+          <h3>No opened capsules yet</h3>
+          <p style="font-size:.88rem;color:var(--txt2);font-weight:600">Capsules appear here once their unlock date passes.</p>
         </div>
       <?php endif;?>
       </div>

@@ -154,12 +154,12 @@ $msg_key = $_GET['msg'] ?? '';
 $err_map = [
     'missing_fields'      => 'Please fill in the title and unlock date.',
     'past_date'           => 'Unlock date must be set in the future.',
-    'limit_reached'       => 'Vault limit reached. Upgrade your plan to create more.',
+    'limit_reached'       => 'Capsule limit reached. Upgrade your plan to create more.',
     'size_limit'          => 'Total file size exceeds your tier limit.',
-    'muted'               => 'Your account is restricted. You cannot create Public or Friends-only vaults.',
-    'not_draft'           => 'This vault is no longer in draft phase.',
-    'private_no_collab'   => 'Private vaults cannot have collaborators.',
-    'private_no_recipient'=> 'Private vaults cannot have recipients.',
+    'muted'               => 'Your account is restricted. You cannot create Public or Friends-only capsules.',
+    'not_draft'           => 'This capsule is no longer in draft phase.',
+    'private_no_collab'   => 'Private capsules cannot have collaborators.',
+    'private_no_recipient'=> 'Private capsules cannot have recipients.',
     'not_friend'          => 'You can only invite friends.',
     'notfound'            => 'User not found.',
     'uac_denied'          => 'You can only delete your own uploaded files.',
@@ -216,7 +216,7 @@ if ($mode==='grace' && !empty($v['sealed_at'])) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= htmlspecialchars($phase_label[0]) ?> — TimeVaulth</title>
+<title><?= htmlspecialchars($phase_label[0]) ?> — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -545,13 +545,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);di
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"   class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"      class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"     class="ls-icon on" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"      class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"     class="ls-icon on" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"          class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -591,7 +591,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);di
   <div class="mc-top">
     <div class="mc-title"><?= htmlspecialchars($phase_label[0]) ?></div>
     <div class="mc-spacer"></div>
-    <a href="my_vaults.php" class="mc-btn" title="My Vaults">📂</a>
+    <a href="my_vaults.php" class="mc-btn" title="My Capsules">📂</a>
     <a href="../dashboard.php" class="mc-user">
       <div class="mc-uav" style="background:<?=$my_brd?>;padding:2.5px">
         <div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--coral),#FF9A8B);display:flex;align-items:center;justify-content:center;overflow:hidden">
@@ -753,7 +753,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);di
           $bar_cls  = $vault_count>=($vault_limit===PHP_INT_MAX?PHP_INT_MAX:$vault_limit)?'full':($vault_count/max($vault_limit,1)>=.75?'warn':'');
         ?>
         <div class="slot-bar <?=$bar_cls?>">
-          <span><?=$vault_count?> / <?=$vault_limit===PHP_INT_MAX?'∞':$vault_limit?> vaults used</span>
+          <span><?=$vault_count?> / <?=$vault_limit===PHP_INT_MAX?'∞':$vault_limit?> capsules used</span>
           <div class="slot-pips">
             <?php for($i=0;$i<$pip_max;$i++): ?>
             <div class="slot-pip <?=$i>=$pip_used?'empty':''?>"></div>
@@ -1098,7 +1098,7 @@ $vf_grad = $vf_grads[$vf_design] ?? $vf_grads['default'];
         </div>
       <?php endif; ?>
 
-      <a href="my_vaults.php" class="btn-cancel-link">← Back to My Vaults</a>
+      <a href="my_vaults.php" class="btn-cancel-link">← Back to My Capsules</a>
     </div>
 
   </div>

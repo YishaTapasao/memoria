@@ -256,7 +256,7 @@ function ts(string $dt): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Global Feed — TimeVaulth</title>
+<title>Global Feed — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -466,13 +466,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"              class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"              class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"                   class="ls-icon on" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -512,7 +512,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     <div class="mc-title">🌍 Global Feed</div>
     <div class="mc-search">
       <span class="mc-search-ico">🔍</span>
-      <input type="text" id="feedSearch" placeholder="Search vaults, moods…" autocomplete="off">
+      <input type="text" id="feedSearch" placeholder="Search capsules, moods…" autocomplete="off">
     </div>
     <div class="mc-spacer"></div>
     <a href="../profile.php" class="mc-uav-wrap">
@@ -622,7 +622,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     <?php endforeach; else:?>
     <div class="feed-empty">
       <span class="feed-empty-ico">🌍</span>
-      <div class="feed-empty-t">No public vaults yet</div>
+      <div class="feed-empty-t">No public capsules yet</div>
       <p style="font-size:.78rem">Be the first to share a memory with the world.</p>
     </div>
     <?php endif;?>
@@ -740,7 +740,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     <?php endif;?>
     <div class="rp-cta">
       <a href="vault_form.php" class="rp-btn solid">➕ Seal Your Memory</a>
-      <a href="my_vaults.php"  class="rp-btn ghost">🛡️ My Vaults</a>
+      <a href="my_vaults.php"  class="rp-btn ghost">🛡️ My Capsules</a>
     </div>
   </div>
 </div>
@@ -822,8 +822,8 @@ function applyFilters(){
   document.querySelectorAll('#feedList .post').forEach(p=>{
     let show=true;
     if(_currentFilter==='friends') {
-      // Friends tab: ONLY manually shared vaults
-      show = p.classList.contains('shared-post');
+
+    show = p.classList.contains('shared-post');
     } else if(_currentFilter!=='all') {
       // Mood tabs: match mood, exclude shared-post cards
       show = p.dataset.mood===_currentFilter && !p.classList.contains('shared-post');

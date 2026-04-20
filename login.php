@@ -112,18 +112,18 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE4DC,#
   <div class="blob" style="width:300px;height:300px;background:rgba(255,150,100,.22);top:40%;left:40%;opacity:1;animation-duration:14s;animation-delay:-3s"></div>
 </div>
 <div class="topbar">
-  <a class="logo" href="index.php"><div class="logo-mark">⏳</div>TimeVaulth</a>
+  <a class="logo" href="index.php"><div class="logo-mark">⏳</div>Memoria</a>
   <a href="register.php" class="topbar-link">New here? Create account →</a>
 </div>
 <div class="auth-wrap">
   <div class="auth-grid">
     <div class="auth-left">
-      <div class="auth-brand"><div class="auth-brand-ico">⏳</div>TimeVaulth</div>
+      <div class="auth-brand"><div class="auth-brand-ico">⏳</div>Memoria</div>
       <h2 class="auth-tagline">Welcome back,<br><span class="g">memory keeper.</span></h2>
-      <p class="auth-desc">Your sealed vaults are waiting. Unlock the memories you saved for this very moment.</p>
+      <p class="auth-desc">Your sealed capsules are waiting. Unlock the memories you saved for this very moment.</p>
       <div class="auth-perks">
-        <div class="perk"><div class="perk-ico">🔐</div><span>All your vaults, perfectly preserved</span></div>
-        <div class="perk"><div class="perk-ico">🔔</div><span>Get notified when a vault unlocks</span></div>
+        <div class="perk"><div class="perk-ico">🔐</div><span>All your capsules, perfectly preserved</span></div>
+        <div class="perk"><div class="perk-ico">🔔</div><span>Get notified when a capsule unlocks</span></div>
         <div class="perk"><div class="perk-ico">👥</div><span>See what friends shared with you</span></div>
         <div class="perk"><div class="perk-ico">🏆</div><span>Check your streak &amp; achievements</span></div>
       </div>
@@ -131,10 +131,10 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE4DC,#
     <div class="auth-card">
       <div class="card-head">
         <h2>🔑 Sign In</h2>
-        <p>Enter your credentials to access your vaults</p>
+        <p>Enter your credentials to access your capsules</p>
       </div>
       <?php if ($error): ?><div class="alert-error">⚠️ <?= htmlspecialchars($error) ?></div><?php endif; ?>
-      <?php if (isset($_GET['msg']) && $_GET['msg'] === 'registered'): ?><div class="alert-success">✅ Account created! Welcome to TimeVaulth.</div><?php endif; ?>
+      <?php if (isset($_GET['msg']) && $_GET['msg'] === 'registered'): ?><div class="alert-success">✅ Account created! Welcome to Memoria.</div><?php endif; ?>
       <form method="POST" autocomplete="on">
         <div class="form-group">
           <label class="form-label">Username</label>
@@ -146,14 +146,14 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE4DC,#
           <span class="input-ico">🔒</span>
           <input class="form-input" type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
         </div>
-        <button type="submit" class="btn-submit">Sign In to TimeVaulth →</button>
+        <button type="submit" class="btn-submit">Sign In to Memoria →</button>
       </form>
       <div class="divider">or</div>
       <div class="card-foot">New traveler? <a href="register.php">Create your account</a></div>
     </div>
   </div>
 </div>
-<div class="page-footer">© 2025 TimeVaulth — Lock memories. Unlock joy. 🧡</div>
+<div class="page-footer">© 2025 Memoria — Lock memories. Unlock joy. 🧡</div>
 <script>
 const dot=document.getElementById('dot'),ring=document.getElementById('ring');
 let mx=0,my=0,rx=0,ry=0;

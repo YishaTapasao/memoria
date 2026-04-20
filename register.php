@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Account — TimeVaulth</title>
+<title>Create Account — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFE4DC;--v2:#FF9A8B;--v3:#FF4F3B;--v4:#FF4F3B;--v5:#FF6B5B;--v6:#FF9A8B;--pink:#D63B28;--teal:#1D9E75;--gold:#E08C00;--white:#FFFFFF;--t2:#7A4A42;--t3:#B08080;--border:rgba(255,79,59,.32)}
@@ -86,17 +86,17 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE4DC,#
   <div class="blob" style="width:280px;height:280px;background:rgba(255,180,120,.25);top:35%;right:35%;opacity:1;animation-duration:15s;animation-delay:-4s"></div>
 </div>
 <div class="topbar">
-  <a class="logo" href="index.php"><div class="logo-mark">⏳</div>TimeVaulth</a>
+  <a class="logo" href="index.php"><div class="logo-mark">⏳</div>Memoria</a>
   <a href="login.php" class="topbar-link">Already a member? Sign in →</a>
 </div>
 <div class="auth-wrap">
   <div class="auth-grid">
     <div class="auth-left">
-      <div class="auth-brand"><div class="auth-brand-ico">⏳</div>TimeVaulth</div>
+      <div class="auth-brand"><div class="auth-brand-ico">⏳</div>Memoria</div>
       <h2 class="auth-tagline">Start your<br><span class="g">memory journey.</span></h2>
       <p class="auth-desc">Join millions of memory keepers who are sealing their most precious moments for the future.</p>
       <div class="perks-grid">
-        <div class="perk"><span class="perk-ico">🆓</span> Free 10 vaults</div>
+        <div class="perk"><span class="perk-ico">🆓</span> Free 10 capsules</div>
         <div class="perk"><span class="perk-ico">🔐</span> Secure sealing</div>
         <div class="perk"><span class="perk-ico">📍</span> Geo-pinning</div>
         <div class="perk"><span class="perk-ico">👥</span> Friend sharing</div>
@@ -107,7 +107,7 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE4DC,#
     <div class="auth-card">
       <div class="card-head">
         <h2>🌀 Create Account</h2>
-        <p>Join TimeVaulth — it only takes 30 seconds</p>
+        <p>Join Memoria — it only takes 30 seconds</p>
       </div>
       <?php if ($error): ?><div class="alert-error">⚠️ <?= htmlspecialchars($error) ?></div><?php endif; ?>
       <form method="POST" autocomplete="on">
@@ -135,7 +135,7 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE4DC,#
     </div>
   </div>
 </div>
-<div class="page-footer">© 2025 TimeVaulth — Lock memories. Unlock joy. 🧡</div>
+<div class="page-footer">© 2025 Memoria — Lock memories. Unlock joy. 🧡</div>
 <script>
 const dot=document.getElementById('dot'),ring=document.getElementById('ring');
 let mx=0,my=0,rx=0,ry=0;

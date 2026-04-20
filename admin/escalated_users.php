@@ -34,7 +34,7 @@ $msg = $_GET['msg'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escalations | TimeVaulth</title>
+    <title>Escalations | Memoria</title>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -70,7 +70,7 @@ $msg = $_GET['msg'] ?? '';
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-theme-v3 to-theme-v5 flex items-center justify-center mr-3 shadow-lg shadow-theme-v3/30">
                 <i data-lucide="infinity" class="text-white w-6 h-6"></i>
             </div>
-            <span class="text-2xl font-sora font-extrabold text-theme-text tracking-tight">TimeVaulth</span>
+            <span class="text-2xl font-sora font-extrabold text-theme-text tracking-tight">Memoria</span>
         </div>
         
         <div class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
@@ -172,7 +172,7 @@ $msg = $_GET['msg'] ?? '';
                                 </button>
                             </form>
                             
-                            <form action="core/admin_logic.php" method="POST" class="flex-1" onsubmit="return confirm('PERMANENTLY BAN THIS USER? They will lose all access to their vaults.')">
+                            <form action="core/admin_logic.php" method="POST" class="flex-1" onsubmit="return confirm('PERMANENTLY BAN THIS USER? They will lose all access to their capsules.')">
                                 <input type="hidden" name="action" value="quick_ban">
                                 <input type="hidden" name="target_id" value="<?= $eu['id'] ?>">
                                 <button type="submit" class="w-full py-3 rounded-xl bg-theme-v5 text-white font-extrabold text-sm hover:bg-theme-v6 shadow-md shadow-theme-v5/30 transition-colors">

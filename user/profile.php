@@ -111,7 +111,7 @@ $flash = $flash_map[$msg] ?? null;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Settings — TimeVaulth</title>
+<title>Settings — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════
@@ -397,13 +397,13 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle" title="Expand nav">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="dashboard.php"               class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="utilities/my_vaults.php"     class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="utilities/vault_form.php"    class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="utilities/my_vaults.php"     class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="utilities/vault_form.php"    class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="utilities/feeds.php"         class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -632,7 +632,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
       <!-- Used Colors Palette -->
       <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:800;color:var(--txt);margin-bottom:10px">Your Capsule Color History</h3>
       <?php if(!empty($used_colors)): ?>
-        <p style="font-size:.78rem;color:var(--txt2);font-weight:600;margin-bottom:14px">Colors you've used across your vaults. Pick new ones anytime in the vault editor.</p>
+        <p style="font-size:.78rem;color:var(--txt2);font-weight:600;margin-bottom:14px">Colors you've used across your capsules. Pick new ones anytime in the capsule editor.</p>
         <div class="color-palette">
           <?php foreach($used_colors as $col): ?>
             <div class="cp-swatch" style="background:<?= htmlspecialchars($col) ?>" title="<?= htmlspecialchars($col) ?>"></div>
@@ -664,12 +664,12 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
           <span class="section-sub" style="margin:0;margin-top:4px;">Manage your limits and premium features.</span>
         </div>
         <span style="font-weight:800; color:var(--coral); background:var(--coral-l); padding:8px 16px; border-radius:100px; font-size:.75rem">
-          Usage: <?= $vault_count ?> / <?= $vault_limit===PHP_INT_MAX?'∞':$vault_limit ?> Vaults
+          Usage: <?= $vault_count ?> / <?= $vault_limit===PHP_INT_MAX?'∞':$vault_limit ?> Capsules
         </span>
       </div>
       
       <div class="plans-grid">
-        <?php foreach(['standard'=>['🛡️','Standard','10 Vaults, 50MB Limit'],'pro'=>['⭐','Pro Plan','50 Vaults, 250MB Limit'],'ultra'=>['💎','Ultra VIP','Unlimited Everything']] as $pt=>[$pi,$pn,$pl]): $ic=$tier===$pt; ?>
+        <?php foreach(['standard'=>['🛡️','Standard','10 Capsules, 50MB Limit'],'pro'=>['⭐','Pro Plan','50 Capsules, 250MB Limit'],'ultra'=>['💎','Ultra VIP','Unlimited Everything']] as $pt=>[$pi,$pn,$pl]): $ic=$tier===$pt; ?>
         <div class="plan-card clickable <?= $ic?'current':'' ?>" onclick="<?= !$ic ? "openUp('".$pt."')" : "" ?>">
           <span class="pc-icon"><?= $pi ?></span>
           <h3 class="pc-name"><?= $pn ?></h3>
@@ -704,7 +704,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
 
     <div id="tab-trash" class="tab-content <?= $tab==='trash'?'active':'' ?>">
       <h2 class="section-title">Trash Bin</h2>
-      <span class="section-sub">Restore or permanently delete archived vaults.</span>
+      <span class="section-sub">Restore or permanently delete archived capsules.</span>
       <div>
         <?php if($trash): foreach($trash as $tv): ?>
         <div class="list-item">
@@ -776,7 +776,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot,body:has(.clickable:h
     <div class="hc-stats-grid">
       <a href="utilities/my_vaults.php" class="hc-stat-box">
         <span class="hcs-val"><?= $vault_count ?></span>
-        <span class="hcs-lbl">Vaults</span>
+        <span class="hcs-lbl">Capsules</span>
       </a>
       <a href="utilities/friends.php" class="hc-stat-box">
         <span class="hcs-val"><?= $friend_count ?></span>
@@ -937,9 +937,9 @@ function showLocked(req) {
 
 // UPDATED: Syncing limits to 10 (Standard) and 50 (Pro)
 const upgMeta = {
-  pro: { ico: '⭐', t: 'Upgrade to Pro?', d: 'Get 50 vaults, up to 250MB size limits, and exclusive borders.' },
-  ultra: { ico: '💎', t: 'Upgrade to Ultra?', d: 'Unlimited vaults, 1GB size limits, all Ultra cosmetics.' },
-  standard: { ico: '🛡️', t: 'Downgrade to Standard?', d: "You'll be limited to 10 vaults and 50MB limits. Data is preserved." }
+  pro: { ico: '⭐', t: 'Upgrade to Pro?', d: 'Get 50 capsules, up to 250MB size limits, and exclusive borders.' },
+  ultra: { ico: '💎', t: 'Upgrade to Ultra?', d: 'Unlimited capsules, 1GB size limits, all Ultra cosmetics.' },
+  standard: { ico: '🛡️', t: 'Downgrade to Standard?', d: "You'll be limited to 10 capsules and 50MB limits. Data is preserved." }
 };
 
 let pendT = null;

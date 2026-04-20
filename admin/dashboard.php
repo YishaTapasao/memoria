@@ -60,7 +60,7 @@ $admin_avatar = !empty($me['avatar_path']) ? '../' . htmlspecialchars($me['avata
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | TimeVaulth</title>
+    <title>Admin Dashboard | Memoria</title>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -96,7 +96,7 @@ $admin_avatar = !empty($me['avatar_path']) ? '../' . htmlspecialchars($me['avata
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-theme-v3 to-theme-v5 flex items-center justify-center mr-3 shadow-lg shadow-theme-v3/30">
                 <i data-lucide="infinity" class="text-white w-6 h-6"></i>
             </div>
-            <span class="text-2xl font-sora font-extrabold text-theme-text tracking-tight">TimeVaulth</span>
+            <span class="text-2xl font-sora font-extrabold text-theme-text tracking-tight">Memoria</span>
         </div>
         
         <div class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
@@ -242,7 +242,7 @@ $admin_avatar = !empty($me['avatar_path']) ? '../' . htmlspecialchars($me['avata
                     <div class="relative z-10">
                         <h3 class="text-2xl font-sora font-extrabold mb-2">Total Memories Stored</h3>
                         <p class="text-6xl font-sora font-black drop-shadow-md mb-4"><?= number_format((int)$vault_stats['total_vaults']) ?></p>
-                        <p class="text-theme-bg bg-black/20 inline-block px-4 py-2 rounded-xl font-bold backdrop-blur-md">Across the entire TimeVaulth network</p>
+                        <p class="text-theme-bg bg-black/20 inline-block px-4 py-2 rounded-xl font-bold backdrop-blur-md">Across the entire Memoria network</p>
                     </div>
                 </div>
             </div>

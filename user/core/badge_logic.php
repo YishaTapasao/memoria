@@ -33,7 +33,7 @@ $master_achievements = [
     [
         'name' => 'Memory Starter',
         'icon' => '📝',
-        'desc' => 'Create 3 vaults.',
+        'desc' => 'Create 3 capsules.',
         'requirement' => 'vaults', 'count' => 3, 'tier' => 1,
         'cosmetic_title' => 'Memory Keeper', 'cosmetic_border' => '',
     ],
@@ -78,7 +78,7 @@ $master_achievements = [
     [
         'name' => 'Archive Master',
         'icon' => '🗄️',
-        'desc' => 'Archive at least 5 vaults.',
+        'desc' => 'Archive at least 5 capsules.',
         'requirement' => 'archives', 'count' => 5, 'tier' => 2,
         'cosmetic_title' => '', 'cosmetic_border' => '',
     ],
@@ -92,7 +92,7 @@ $master_achievements = [
     [
         'name' => 'Vault Builder',
         'icon' => '🏗️',
-        'desc' => 'Create 10 vaults.',
+        'desc' => 'Create 10 capsules.',
         'requirement' => 'vaults', 'count' => 10, 'tier' => 2,
         'cosmetic_title' => 'Vault Guardian', 'cosmetic_border' => 'border-purple',
     ],
@@ -106,7 +106,7 @@ $master_achievements = [
     [
         'name' => 'Map Explorer',
         'icon' => '🗺️',
-        'desc' => 'Create 3 vaults with geo-locations.',
+        'desc' => 'Create 3 capsules with geo-locations.',
         'requirement' => 'geo_vaults', 'count' => 3, 'tier' => 2,
         'cosmetic_title' => '', 'cosmetic_border' => '',
     ],
@@ -144,7 +144,7 @@ $master_achievements = [
     [
         'name' => 'Vault Master',
         'icon' => '🔐',
-        'desc' => 'Create 20 vaults.',
+        'desc' => 'Create 20 capsules.',
         'requirement' => 'vaults', 'count' => 20, 'tier' => 3,
         'cosmetic_title' => '', 'cosmetic_border' => 'border-purple',
     ],
@@ -158,14 +158,14 @@ $master_achievements = [
     [
         'name' => 'Deep Archivist',
         'icon' => '📚',
-        'desc' => 'Archive 10 vaults.',
+        'desc' => 'Archive 10 capsules.',
         'requirement' => 'archives', 'count' => 10, 'tier' => 3,
         'cosmetic_title' => '', 'cosmetic_border' => '',
     ],
     [
         'name' => 'Map Master',
         'icon' => '🌐',
-        'desc' => 'Create 8 geo-tagged vaults.',
+        'desc' => 'Create 8 geo-tagged capsules.',
         'requirement' => 'geo_vaults', 'count' => 8, 'tier' => 3,
         'cosmetic_title' => '', 'cosmetic_border' => '',
     ],
@@ -195,7 +195,7 @@ $master_achievements = [
     [
         'name' => 'Vault Legend',
         'icon' => '🏰',
-        'desc' => 'Have 50 or more vaults.',
+        'desc' => 'Have 50 or more capsules.',
         'requirement' => 'vaults', 'count' => 50, 'tier' => 4,
         'cosmetic_title' => 'Legend of Time', 'cosmetic_border' => 'border-rainbow',
     ],

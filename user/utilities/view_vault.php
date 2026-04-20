@@ -99,7 +99,7 @@ if (!$show_content):
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Vault Sealed — TimeVaulth</title>
+<title>Vault Sealed — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--coral:#FF6B5B;--coral-d:#E8503F;--ease:cubic-bezier(.25,1,.5,1)}
@@ -203,7 +203,7 @@ $imgs_js=json_encode(array_map(fn($i)=>'../../'.htmlspecialchars($i['file_path']
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title><?= htmlspecialchars($vault['title']) ?> — TimeVaulth</title>
+<title><?= htmlspecialchars($vault['title']) ?> — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -383,12 +383,12 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
   <aside class="l-sidebar" id="lsb">
     <div class="ls-top">
       <button class="ls-hamburger" id="lsbToggle" title="Expand nav">☰</button>
-      <span class="ls-brand">TimeVaulth</span>
+      <span class="ls-brand">Memoria</span>
     </div>
     <nav class="ls-nav">
       <span class="ls-section">Main</span>
       <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-      <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
+      <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
       <a href="feeds.php"                   class="ls-icon on" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
       <div class="ls-div"></div>
       <span class="ls-section">Social</span>
@@ -532,7 +532,7 @@ body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{width:14px;height:14p
         <?php if (!$is_owner): ?>
           <a href="messages.php?friend_id=<?= $vault['owner_id'] ?>" class="oc-btn">💬 Message</a>
         <?php else: ?>
-          <a href="my_vaults.php" class="oc-btn">🛡️ Manage My Vaults</a>
+          <a href="my_vaults.php" class="oc-btn">🛡️ Manage My Capsules</a>
         <?php endif; ?>
       </div>
 

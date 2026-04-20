@@ -165,7 +165,7 @@ if(isset($_GET['err'])) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Messages — TimeVaulth</title>
+<title>Messages — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -461,13 +461,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"              class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"              class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"                   class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -671,7 +671,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     </div>
     <div class="rp-div"></div>
 
-    <div class="rp-sec" id="sharedSecTitle">Shared Vaults</div>
+    <div class="rp-sec" id="sharedSecTitle">Shared Capsules</div>
     <div class="rp-vaults" id="sharedVaultsList">
       <div style="text-align:center;padding:.8rem;font-size:.72rem;color:rgba(255,255,255,.5)">Loading…</div>
     </div>
@@ -709,7 +709,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       <span class="modal-title">📤 Share a Vault</span>
       <button class="modal-close" onclick="closeShareModal()">✕</button>
     </div>
-    <div class="vp-list" id="vaultPickList"><div style="text-align:center;padding:1.5rem;color:var(--txt3);font-size:.8rem">Loading vaults…</div></div>
+    <div class="vp-list" id="vaultPickList"><div style="text-align:center;padding:1.5rem;color:var(--txt3);font-size:.8rem">Loading capsules…</div></div>
     <div class="modal-btns">
       <button class="mbt mbt-c" onclick="closeShareModal()">Cancel</button>
       <button class="mbt mbt-ok" id="shareConfirmBtn" disabled onclick="shareVault()">📤 Share</button>
@@ -877,7 +877,7 @@ fetch('messages.php?shared_vaults=1&friend_id=<?=$friend_id?>')
     const mico={Happy:'😊',Sad:'😢',Excited:'🎉',Nostalgic:'🥹',Hopeful:'✨',Angry:'😤'};
     const el=document.getElementById('sharedVaultsList');
     if(!el) return;
-    if(!data.length){el.innerHTML='<div style="text-align:center;padding:.8rem;font-size:.72rem;color:rgba(255,255,255,.5)">No shared vaults yet</div>';return;}
+    if(!data.length){el.innerHTML='<div style="text-align:center;padding:.8rem;font-size:.72rem;color:rgba(255,255,255,.5)">No shared capsules yet</div>';return;}
     el.innerHTML=data.map(v=>`
       <a href="view_vault.php?id=${v.id}" class="rp-vault-item">
         <span class="rp-vault-ico">${mico[v.mood]||'💜'}</span>
@@ -897,7 +897,7 @@ function openShareModal(){
   fetch('messages.php?get_vaults=1')
     .then(r=>r.json()).then(data=>{
       const mico={Happy:'😊',Sad:'😢',Excited:'🎉',Nostalgic:'🥹',Hopeful:'✨',Angry:'😤'};
-      if(!data.length){document.getElementById('vaultPickList').innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--txt3);font-size:.8rem">No vaults to share.</div>';return;}
+      if(!data.length){document.getElementById('vaultPickList').innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--txt3);font-size:.8rem">No capsules to share.</div>';return;}
       document.getElementById('vaultPickList').innerHTML=data.map(v=>`
         <div class="vp-item" onclick="selVault(${v.id},this)" style="border-left:3px solid ${v.capsule_color||'#FF6B5B'}">
           <span class="vp-ico">${mico[v.mood]||'💜'}</span>

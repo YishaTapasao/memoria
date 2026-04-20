@@ -88,7 +88,7 @@ function ini(string $n): string { return strtoupper(substr($n,0,2)); }
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notifications — TimeVaulth</title>
+<title>Notifications — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -229,13 +229,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"              class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"              class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"                   class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -328,7 +328,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
         <?php if($type==='friends' && $actor):?>
           <a href="friends.php" class="ni-btn">👥 Friends</a>
         <?php elseif($type==='shares'):?>
-          <a href="my_vaults.php" class="ni-btn">🛡️ My Vaults</a>
+          <a href="my_vaults.php" class="ni-btn">🛡️ My Capsules </a>
         <?php elseif($type==='pings' && $n['actor_id']):?>
           <a href="messages.php?friend_id=<?=$n['actor_id']?>" class="ni-btn primary">💬 Reply</a>
         <?php elseif($type==='other' && str_contains($n['message'],'plan')):?>
@@ -341,7 +341,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     <div class="empty">
       <span class="empty-ico">🔔</span>
       <div class="empty-t">No notifications yet</div>
-      <p style="font-size:.76rem">Add friends and seal vaults to get started!</p>
+      <p style="font-size:.76rem">Add friends and seal capsules to get started!</p>
     </div>
     <?php endif;?>
   </div>

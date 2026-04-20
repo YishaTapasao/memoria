@@ -49,7 +49,7 @@ $err = $_GET['err'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reports | TimeVaulth ModPanel</title>
+    <title>Reports | Memoria ModPanel</title>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -227,7 +227,7 @@ $err = $_GET['err'] ?? '';
                         </form>
 
                         <?php if($r['account_status'] !== 'muted' && $r['account_status'] !== 'banned'): ?>
-                        <form action="core/mod_logic.php" method="POST" class="flex-1 min-w-[120px]" onsubmit="return confirm('Mute this user? They will not be able to post public vaults.')">
+                        <form action="core/mod_logic.php" method="POST" class="flex-1 min-w-[120px]" onsubmit="return confirm('Mute this user? They will not be able to post public capsules.')">
                             <input type="hidden" name="action" value="mute_user">
                             <input type="hidden" name="user_id" value="<?= $r['owner_id'] ?>">
                             <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-100 text-orange-600 border-2 border-orange-200 font-extrabold text-sm hover:bg-orange-200 transition-colors flex items-center justify-center gap-2">

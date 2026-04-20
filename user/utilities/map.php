@@ -64,7 +64,7 @@ function ini(string $n): string { return strtoupper(substr($n,0,2)); }
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= $pick_mode ? 'Pick Location' : 'Time Map' ?> — TimeVaulth</title>
+<title><?= $pick_mode ? 'Pick Location' : 'Time Map' ?> — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -515,13 +515,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"  class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"     class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"    class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"     class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"    class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"         class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -569,14 +569,14 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
     <div class="tb-sep"></div>
 
     <!-- Level 1: stat pills -->
-    <span class="tb-stat" title="Total pinned vaults">🗺️ <b><?= $total_pins ?></b> pins</span>
-    <span class="tb-stat open-s" title="Open vaults">🔓 <b><?= $open_pins ?></b> open</span>
-    <span class="tb-stat mine" title="My vaults">🛡️ <b><?= $my_pins ?></b> mine</span>
+    <span class="tb-stat" title="Total pinned capsules">🗺️ <b><?= $total_pins ?></b> pins</span>
+    <span class="tb-stat open-s" title="Open capsules">🔓 <b><?= $open_pins ?></b> open</span>
+    <span class="tb-stat mine" title="My capsules">🛡️ <b><?= $my_pins ?></b> mine</span>
 
     <div class="tb-space"></div>
 
     <?php if(!$pick_mode): ?>
-    <button class="tb-btn" id="listBtn" onclick="toggleDrawer()">📋 Vault List</button>
+    <button class="tb-btn" id="listBtn" onclick="toggleDrawer()">📋 Capsule List</button>
     <button class="tb-btn" onclick="locateMe()">📍 My Location</button>
     <a href="../dashboard.php" class="tb-btn">🏠 Home</a>
     <?php else: ?>
@@ -677,7 +677,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       <!-- Drawer search -->
       <div class="vld-search-wrap">
         <span class="vld-search-ico">🔍</span>
-        <input class="vld-search-input" type="text" placeholder="Filter vaults…" oninput="filterList(this.value)" autocomplete="off">
+        <input class="vld-search-input" type="text" placeholder="Filter capsules…" oninput="filterList(this.value)" autocomplete="off">
       </div>
       <div class="vld-list" id="vldList"></div>
     </div>
@@ -841,7 +841,7 @@ function toggleDrawer(){
 function populateList(list){
   const el=document.getElementById('vldList');
   if(!list.length){
-    el.innerHTML='<div class="vld-empty">🗺️<br>No vaults match<br>this filter.</div>';
+    el.innerHTML='<div class="vld-empty">🗺️<br>No capsules match<br>this filter.</div>';
     return;
   }
   el.innerHTML=list.map(v=>{

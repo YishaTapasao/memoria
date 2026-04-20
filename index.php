@@ -372,7 +372,7 @@ footer{border-top:1px solid rgba(255,79,59,.15);padding:2.8rem 5vw;display:flex;
   <div class="blob" style="width:320px;height:320px;background:rgba(255,79,59,.2);top:20%;left:8%;filter:blur(65px);opacity:.4;animation-duration:17s"></div>
   <div class="blob" style="width:320px;height:320px;background:rgba(29,158,117,.12);bottom:12%;right:8%;filter:blur(70px);opacity:.32;animation-duration:21s"></div>
   <h2 class="cta-h r">Your future self<br>will thank you 💜</h2>
-  <p class="cta-s r">Start sealing memories today. Free forever for your first 10 vaults. No credit card, just magic. ✨</p>
+  <p class="cta-s r">Start sealing memories today. Free forever for your first 10 capsules. No credit card, just magic. ✨</p>
   <div class="cta-form r">
     <input class="cta-input" type="email" placeholder="your@email.com">
     <a href="register.php" class="btn-main">Start Free →</a>

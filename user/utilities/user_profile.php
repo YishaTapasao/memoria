@@ -126,7 +126,7 @@ function capsule_theme(string $color='#FF6B5B', string $design='default'):array{
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@<?=$profile_username?> — TimeVaulth</title>
+<title>@<?=$profile_username?> — Memoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -381,13 +381,13 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 <aside class="l-sidebar" id="lsb">
   <div class="ls-top">
     <button class="ls-hamburger" id="lsbToggle">☰</button>
-    <span class="ls-brand">TimeVaulth</span>
+    <span class="ls-brand">Memoria</span>
   </div>
   <nav class="ls-nav">
     <span class="ls-section">Main</span>
     <a href="../dashboard.php"            class="ls-icon" data-t="Dashboard">🏠<span class="ls-lbl">Dashboard</span></a>
-    <a href="my_vaults.php"               class="ls-icon" data-t="My Vaults">🛡️<span class="ls-lbl">My Vaults</span></a>
-    <a href="vault_form.php"              class="ls-icon" data-t="Seal Vault">➕<span class="ls-lbl">Seal Vault</span></a>
+    <a href="my_vaults.php"               class="ls-icon" data-t="My Capsules">🛡️<span class="ls-lbl">My Capsules</span></a>
+    <a href="vault_form.php"              class="ls-icon" data-t="Seal Capsule">➕<span class="ls-lbl">Seal Capsule</span></a>
     <a href="feeds.php"                   class="ls-icon" data-t="Global Feed">🌍<span class="ls-lbl">Global Feed</span></a>
     <div class="ls-div"></div>
     <span class="ls-section">Social</span>
@@ -479,7 +479,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
           <div class="hero-bio"><?=htmlspecialchars($pu['bio'])?></div>
           <?php endif;?>
           <div class="hero-stats">
-            <div class="hs"><span class="hs-v"><?=$vault_count?></span><span class="hs-l">Vaults</span></div>
+            <div class="hs"><span class="hs-v"><?=$vault_count?></span><span class="hs-l">Capsules</span></div>
             <div class="hs"><span class="hs-v"><?=$friend_count?></span><span class="hs-l">Friends</span></div>
             <div class="hs"><span class="hs-v"><?=$badge_count?></span><span class="hs-l">Badges</span></div>
             <div class="hs"><span class="hs-v"><?=$total_likes?></span><span class="hs-l">Likes</span></div>
@@ -558,9 +558,8 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       <?php endif; ?>
       <?php endif; ?>
 
-      <!-- public vaults -->
       <div class="sec-hd" style="<?=$badges?'':'margin-top:0'?>">
-        <span class="sec-title">🌍 Public Vaults</span>
+        <span class="sec-title">🌍 Public Capsules</span>
         <span class="sec-badge"><?=count($public_vaults)?></span>
       </div>
 
@@ -592,15 +591,15 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
       </div>
 
       <?php elseif($f_status==='accepted'):?>
-      <div class="empty"><span class="empty-ico">🔒</span><div class="empty-t">No public vaults yet</div><p style="font-size:.76rem">They haven't shared any public memories.</p></div>
+      <div class="empty"><span class="empty-ico">🔒</span><div class="empty-t">No public capsules yet</div><p style="font-size:.76rem">They haven't shared any public memories.</p></div>
       <?php else:?>
-      <div class="empty"><span class="empty-ico">🌍</span><div class="empty-t">No public vaults</div><p style="font-size:.76rem">Add them as a friend to see more.</p></div>
+      <div class="empty"><span class="empty-ico">🌍</span><div class="empty-t">No public capsules</div><p style="font-size:.76rem">Add them as a friend to see more.</p></div>
       <?php endif;?>
 
       <!-- friends-only vaults — only visible to accepted friends -->
       <?php if($is_friend_viewer): $phs=['ph1','ph2','ph3','ph4']; ?>
       <div class="sec-hd" style="margin-top:22px">
-        <span class="sec-title">👥 Friends Vaults</span>
+        <span class="sec-title">👥 Friends Capsules</span>
         <span class="sec-badge"><?=count($friends_vaults)?></span>
       </div>
       <?php if($friends_vaults): ?>
@@ -631,7 +630,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
         <?php endforeach;?>
       </div>
       <?php else:?>
-      <div class="empty"><span class="empty-ico">👥</span><div class="empty-t">No shared vaults</div><p style="font-size:.76rem">They haven't manually shared any vaults with you yet.</p></div>
+      <div class="empty"><span class="empty-ico">👥</span><div class="empty-t">No shared capsules</div><p style="font-size:.76rem">They haven't manually shared any capsules with you yet.</p></div>
       <?php endif;?>
       <?php endif;?>
 
@@ -685,7 +684,7 @@ body{font-family:'Nunito',sans-serif;background:var(--peach);color:var(--txt);cu
 
     <!-- stats 2x2 -->
     <div class="rp-stats">
-      <div class="rp-stat"><span class="rp-stat-v"><?=$vault_count?></span><span class="rp-stat-l">Vaults</span></div>
+      <div class="rp-stat"><span class="rp-stat-v"><?=$vault_count?></span><span class="rp-stat-l">Capsules</span></div>
       <div class="rp-stat"><span class="rp-stat-v"><?=$friend_count?></span><span class="rp-stat-l">Friends</span></div>
       <div class="rp-stat"><span class="rp-stat-v"><?=$total_likes?></span><span class="rp-stat-l">Likes</span></div>
       <div class="rp-stat"><span class="rp-stat-v"><?=$badge_count?></span><span class="rp-stat-l">Badges</span></div>

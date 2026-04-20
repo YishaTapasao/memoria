@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ->execute([$uid, $vault_id, 'Force Private', 'Vault reported for community violation.']);
 
         // 🔔 Notify the user
-        $msg = "System Warning: One of your vaults was forced to Private status by a Moderator due to a report violation.";
+        $msg = "System Warning: One of your capsules was forced to Private status by a Moderator due to a report violation.";
         $pdo->prepare("INSERT INTO notifications (user_id, actor_id, message) VALUES (?, ?, ?)")
             ->execute([$owner_id, $uid, $msg]);
             
@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ->execute([$uid, $target_user_id, 'Muted', 'User muted due to report violations.']);
 
         // 🔔 Notify the user
-        $msg = "System Warning: Your account has been MUTED by a Moderator. You can no longer post public vaults.";
+        $msg = "System Warning: Your account has been MUTED by a Moderator. You can no longer post public capsules.";
         $pdo->prepare("INSERT INTO notifications (user_id, actor_id, message) VALUES (?, ?, ?)")
             ->execute([$target_user_id, $uid, $msg]);
             
